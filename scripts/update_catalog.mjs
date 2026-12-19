@@ -149,7 +149,7 @@ async function discoverBucket({ mediaType, language, origLang, watchRegion, prov
     with_watch_monetization_types: "flatrate",
     [dateGteKey]: cutoffIso,
     [dateLteKey]: todayIso,
-    "vote_count.gte": origLang === "hi" ? 10 : 45,
+    "vote_count.gte": origLang === "en" ? 45 : 8,
     "vote_average.gte": 6.0,
     page: 1
   });
@@ -302,10 +302,11 @@ async function main() {
   const seenIds = new Set();
   const items = [];
 
-  // Theatrical Releases (Now Playing & Opening Soon — 8 picks)
+  // Theatrical Releases (Now Playing & Opening Soon — 10 picks)
   const theaterPlan = [
     { language: "English", origLang: "en", region: "CA", limit: 5 },
-    { language: "Hindi", origLang: "hi", region: "IN", limit: 3 }
+    { language: "Hindi", origLang: "hi", region: "IN", limit: 3 },
+    { language: "Tamil", origLang: "ta", region: "IN", limit: 2 }
   ];
 
   for (const bucket of theaterPlan) {
@@ -336,7 +337,17 @@ async function main() {
     // Hindi Web Series (5)
     { mediaType: "tv", language: "Hindi", origLang: "hi", watchRegion: "CA", provider: PROVIDERS.netflix, limit: 2 },
     { mediaType: "tv", language: "Hindi", origLang: "hi", watchRegion: "CA", provider: PROVIDERS.prime, limit: 2 },
-    { mediaType: "tv", language: "Hindi", origLang: "hi", watchRegion: "IN", provider: PROVIDERS.sonyliv, limit: 1 }
+    { mediaType: "tv", language: "Hindi", origLang: "hi", watchRegion: "IN", provider: PROVIDERS.sonyliv, limit: 1 },
+
+    // Tamil Movies (4)
+    { mediaType: "movie", language: "Tamil", origLang: "ta", watchRegion: "CA", provider: PROVIDERS.netflix, limit: 2 },
+    { mediaType: "movie", language: "Tamil", origLang: "ta", watchRegion: "CA", provider: PROVIDERS.prime, limit: 1 },
+    { mediaType: "movie", language: "Tamil", origLang: "ta", watchRegion: "IN", provider: PROVIDERS.zee5, limit: 1 },
+
+    // Tamil Web Series (3)
+    { mediaType: "tv", language: "Tamil", origLang: "ta", watchRegion: "CA", provider: PROVIDERS.prime, limit: 1 },
+    { mediaType: "tv", language: "Tamil", origLang: "ta", watchRegion: "IN", provider: PROVIDERS.zee5, limit: 1 },
+    { mediaType: "tv", language: "Tamil", origLang: "ta", watchRegion: "IN", provider: PROVIDERS.sonyliv, limit: 1 }
   ];
 
   for (const bucket of plan) {
