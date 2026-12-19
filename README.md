@@ -1,11 +1,12 @@
 # Weekend Watch Guide — Movie & Web Series Curator
 
-A sleek, zero-dependency dark-mode cinema dashboard for picking **English & Hindi movies and web series** across **Netflix**, **Amazon Prime Video**, and **IPTV / Other** (*Apple TV+, Crave, Disney+, Paramount+, JioHotstar, SonyLIV, ZEE5*).
+A sleek, zero-dependency dark-mode cinema dashboard for picking **English & Hindi movies and web series** across **In Theaters**, **Netflix**, **Amazon Prime Video**, and **IPTV / Other** (*Apple TV+, Crave, Disney+, Paramount+, JioHotstar, SonyLIV, ZEE5*).
 
 **Live Shareable Link:** https://kishoredadlani-cloud.github.io/weekend-watch-guide/
 
 ## Features
-- **Live Search & Multi-Select Filters:** Filter by Platform (multi-select), Language (`English` / `Hindi`), Format (`Movie` / `Web Series`), Mood (`Thriller / Suspense`, `Comedy / Feel-Good`, `Drama / Biopic`, `Action / Sci-Fi`, `Family Watch`), or search keywords like `serious`, `comedy`, cast names, or genres.
+- **Streaming + In Theaters:** Browse what's streaming at home alongside what's **Now Playing / Opening in Theaters** (complete with a **Find Showtimes** shortcut in the detail modal).
+- **Live Search & Multi-Select Filters:** Filter by Platform (multi-select), Language (`English` / `Hindi`), Format (`Movie` / `Web Series`), Mood (`Thriller / Suspense`, `Comedy / Feel-Good`, `Drama / Biopic`, `Action / Sci-Fi`, `Family Watch`), or search keywords like `serious`, `comedy`, `theater`, `imax`, cast names, or genres.
 - **Watchlist Persistence:** Save weekend picks locally in your browser (`localStorage`).
 - **Surprise Me Picker:** Randomly picks a title matching your active filters and opens its trailer & details modal.
 - **Lazy-Loaded Trailer Modal:** Embeds privacy-enhanced YouTube trailers (`youtube-nocookie.com`) on open, stops playback cleanly on close, and provides an **Open Trailer on YouTube** fallback.

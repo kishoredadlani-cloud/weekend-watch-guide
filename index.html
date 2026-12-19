@@ -46,6 +46,10 @@
       --iptv-fg: #5eead4;
       --iptv-dot: #14b8a6;
 
+      --theater-bg: rgba(245, 158, 11, 0.16);
+      --theater-fg: #fbbf24;
+      --theater-dot: #f59e0b;
+
       --danger-fg: #fca5a5;
       --danger-bg: rgba(239, 68, 68, 0.14);
       --success-fg: #86efac;
@@ -463,6 +467,12 @@
       color: var(--iptv-fg);
     }
 
+    .pill[data-platform="In Theaters"][aria-pressed="true"] {
+      background: var(--theater-bg);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: var(--theater-fg);
+    }
+
     .platform-dot {
       width: 7px;
       height: 7px;
@@ -473,6 +483,7 @@
     .dot-netflix { background: var(--netflix-dot); }
     .dot-prime { background: var(--prime-dot); }
     .dot-iptv { background: var(--iptv-dot); }
+    .dot-theater { background: var(--theater-dot); }
 
     .results-toolbar {
       display: flex;
@@ -658,6 +669,11 @@
     .platform-iptv {
       background: var(--iptv-bg);
       color: var(--iptv-fg);
+    }
+
+    .platform-theater {
+      background: var(--theater-bg);
+      color: var(--theater-fg);
     }
 
     .lang-pill {
@@ -1500,6 +1516,9 @@
                 <button type="button" class="pill" data-platform="IPTV / Other" aria-pressed="false">
                   <span class="platform-dot dot-iptv" aria-hidden="true"></span>IPTV / Other
                 </button>
+                <button type="button" class="pill" data-platform="In Theaters" aria-pressed="false">
+                  <span class="platform-dot dot-theater" aria-hidden="true"></span>In Theaters
+                </button>
               </div>
             </div>
 
@@ -1688,6 +1707,23 @@
               Open Trailer on YouTube
             </a>
 
+            <a
+              id="modal-showtimes-link"
+              class="btn-youtube"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="display:none; border-color: var(--accent-soft-border); color: var(--accent-hover);"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+                <path d="M13 5v2"></path>
+                <path d="M13 17v2"></path>
+                <path d="M13 11v2"></path>
+              </svg>
+              Find Showtimes
+            </a>
+
             <button type="button" id="modal-watchlist-btn" class="card-btn card-btn-save" aria-pressed="false"></button>
 
             <button type="button" id="modal-reroll-btn" class="btn-ghost" style="display:none;">
@@ -1731,13 +1767,159 @@
        the browser without editing this file).
 
        Allowed values for best filter matching:
-         platform : "Netflix" | "Amazon Prime" | "IPTV / Other"
+         platform : "Netflix" | "Amazon Prime" | "IPTV / Other" | "In Theaters"
          language : "English" | "Hindi"
          format   : "Movie" | "Web Series"
          mood     : "Thriller / Suspense" | "Comedy / Feel-Good"
                   | "Drama / Biopic" | "Action / Sci-Fi" | "Family Watch"
     ========================================================================= */
     const CATALOG = [
+      // ── IN THEATERS (NOW PLAYING & OPENING THIS WEEKEND — DEC 2026) ────────
+      {
+        id: "avengers-doomsday-2026",
+        title: "Avengers: Doomsday",
+        year: 2026,
+        platform: "In Theaters",
+        subPlatform: "IMAX & 3D",
+        language: "English",
+        format: "Movie",
+        durationOrEpisodes: "2h 31m · Opened Dec 18",
+        mood: "Action / Sci-Fi",
+        genres: ["Superhero", "Action", "Sci-Fi Epic"],
+        cast: ["Robert Downey Jr.", "Chris Evans", "Chris Hemsworth"],
+        keywords: ["theater", "theatre", "cinema", "imax", "marvel", "new", "december 2026", "blockbuster"],
+        intro: "Robert Downey Jr. and Chris Evans return to the MCU as Earth's mightiest heroes collide across the multiverse against Doctor Doom in Marvel's colossal holiday event.",
+        whyWatch: "The biggest theatrical event of December—book IMAX or Dolby seats for a big-screen crowd experience this weekend.",
+        youtubeEmbedId: "Wb8Tq_HD4E8",
+        trailerSearchQuery: "Avengers Doomsday 2026 official trailer"
+      },
+      {
+        id: "dune-part-three-2026",
+        title: "Dune: Part Three",
+        year: 2026,
+        platform: "In Theaters",
+        subPlatform: "IMAX",
+        language: "English",
+        format: "Movie",
+        durationOrEpisodes: "2h 30m · Opened Dec 18",
+        mood: "Action / Sci-Fi",
+        genres: ["Sci-Fi", "Serious Epic", "Drama"],
+        cast: ["Timothée Chalamet", "Zendaya", "Florence Pugh", "Robert Pattinson"],
+        keywords: ["theater", "theatre", "cinema", "imax", "serious", "denis villeneuve", "new", "december 2026"],
+        intro: "Adapting Frank Herbert's Dune Messiah, Denis Villeneuve delivers the towering finale to Paul Atreides' saga as the weight of his galactic empire sparks deadly conspiracies across Arrakis.",
+        whyWatch: "Filmed for IMAX and opening head-to-head with Doomsday—if you want awe-inspiring serious cinema on the biggest screen in town, this is the ticket.",
+        youtubeEmbedId: "uJqaGLmZpGo",
+        trailerSearchQuery: "Dune Part Three 2026 official trailer"
+      },
+      {
+        id: "violent-night-2-2026",
+        title: "Violent Night 2",
+        year: 2026,
+        platform: "In Theaters",
+        subPlatform: "Now Playing",
+        language: "English",
+        format: "Movie",
+        durationOrEpisodes: "1h 50m · Now Playing",
+        mood: "Comedy / Feel-Good",
+        genres: ["Action Comedy", "Holiday", "Comedy"],
+        cast: ["David Harbour", "Kristen Bell", "Jared Harris", "Joe Pantoliano"],
+        keywords: ["theater", "theatre", "cinema", "comedy", "christmas", "action", "december 2026"],
+        intro: "David Harbour's brawling, no-nonsense Santa Claus is back on duty—this time teaming up with Kristen Bell when a fresh wave of ruthless holiday crooks lands straight on his naughty list.",
+        whyWatch: "Wild, rowdy, laugh-out-loud holiday action comedy—a blast in a packed weekend theater if you want pure popcorn fun.",
+        youtubeEmbedId: "FmM2giDwLAE",
+        trailerSearchQuery: "Violent Night 2 2026 official trailer"
+      },
+      {
+        id: "focker-in-law-2026",
+        title: "Focker In-Law",
+        year: 2026,
+        platform: "In Theaters",
+        subPlatform: "Now Playing",
+        language: "English",
+        format: "Movie",
+        durationOrEpisodes: "1h 45m · Now Playing",
+        mood: "Comedy / Feel-Good",
+        genres: ["Family Comedy", "Comedy"],
+        cast: ["Ben Stiller", "Robert De Niro", "Owen Wilson", "Ariana Grande"],
+        keywords: ["theater", "theatre", "cinema", "comedy", "funny", "meet the parents", "december 2026"],
+        intro: "The Circle of Trust expands to a new generation when Greg and Pam's son Henry introduces his fiancée to the famously chaotic Focker and Byrnes clan—with Jack Byrnes watching every move.",
+        whyWatch: "Classic big-screen ensemble laughs with Ben Stiller, Robert De Niro, and Ariana Grande—an easy, crowd-pleasing theater comedy.",
+        youtubeEmbedId: "vyISuWUWcFs",
+        trailerSearchQuery: "Focker In-Law 2026 official trailer"
+      },
+      {
+        id: "disneys-hexed-2026",
+        title: "Disney's Hexed",
+        year: 2026,
+        platform: "In Theaters",
+        subPlatform: "Now Playing",
+        language: "English",
+        format: "Movie",
+        durationOrEpisodes: "1h 49m · Now Playing",
+        mood: "Family Watch",
+        genres: ["Animation", "Fantasy", "Family"],
+        cast: ["Hailee Steinfeld", "Walt Disney Animation"],
+        keywords: ["theater", "theatre", "cinema", "kids", "family", "disney", "animated", "december 2026"],
+        intro: "Walt Disney Animation Studios' magical holiday feature whisks audiences into Hexe, a vibrant world of witches where an awkward teenager discovers hidden powers that turn everyday life upside down.",
+        whyWatch: "Bright, whimsical, and tailored for a cozy weekend family matinee with kids and adults alike.",
+        youtubeEmbedId: "KXO21xZdUaM",
+        trailerSearchQuery: "Disneys Hexed 2026 official trailer"
+      },
+      {
+        id: "eetha-2026",
+        title: "Eetha",
+        year: 2026,
+        platform: "In Theaters",
+        subPlatform: "Now Playing",
+        language: "Hindi",
+        format: "Movie",
+        durationOrEpisodes: "2h 22m · Now Playing",
+        mood: "Drama / Biopic",
+        genres: ["Musical Biopic", "Serious Drama", "Biopic"],
+        cast: ["Shraddha Kapoor", "Randeep Hooda"],
+        keywords: ["theater", "theatre", "cinema", "serious", "bollywood", "lavani", "biopic", "december 2026"],
+        intro: "Directed by Laxman Utekar, this richly mounted Hindi musical biopic brings to life the extraordinary journey, grit, and artistry of legendary Lavani and Tamasha performer Vithabai Bhau.",
+        whyWatch: "Shraddha Kapoor and Randeep Hooda shine in a soulful, vibrant big-screen Hindi biopic earning strong word-of-mouth in cinemas right now.",
+        youtubeEmbedId: "nCa4BGy3MJ8",
+        trailerSearchQuery: "Eetha 2026 Shraddha Kapoor official trailer"
+      },
+      {
+        id: "maatrubhumi-2026",
+        title: "Maatrubhumi: May War Rest in Peace",
+        year: 2026,
+        platform: "In Theaters",
+        subPlatform: "Now Playing",
+        language: "Hindi",
+        format: "Movie",
+        durationOrEpisodes: "2h 28m · Now Playing",
+        mood: "Drama / Biopic",
+        genres: ["War Drama", "Serious", "Action"],
+        cast: ["Salman Khan", "Chitrangda Singh"],
+        keywords: ["theater", "theatre", "cinema", "serious", "bollywood", "war", "galwan", "december 2026"],
+        intro: "Inspired by the harrowing 2020 Galwan Valley standoff, director Apoorva Lakhia's big-screen war drama spotlights courage, sacrifice, and brotherhood in the high Himalayan frontier.",
+        whyWatch: "A serious, emotionally charged theatrical Hindi war drama built for big-screen scale and sound.",
+        youtubeEmbedId: "fA8-gXDoAk8",
+        trailerSearchQuery: "Maatrubhumi 2026 Salman Khan official trailer"
+      },
+      {
+        id: "king-srk-2026",
+        title: "King",
+        year: 2026,
+        platform: "In Theaters",
+        subPlatform: "Opens Dec 24",
+        language: "Hindi",
+        format: "Movie",
+        durationOrEpisodes: "Opens Dec 24 · Advance Tickets",
+        mood: "Action / Sci-Fi",
+        genres: ["Action Thriller", "Serious", "Bollywood"],
+        cast: ["Shah Rukh Khan", "Deepika Padukone", "Suhana Khan", "Jaideep Ahlawat"],
+        keywords: ["theater", "theatre", "cinema", "serious", "srk", "siddharth anand", "upcoming", "advance tickets", "december 2026"],
+        intro: "Shah Rukh Khan reunites with Pathaan director Siddharth Anand in a sleek, high-octane action thriller where a menacing underworld mentor and his protégé face a ruthless syndicate.",
+        whyWatch: "Advance bookings just opened for Christmas Eve (Dec 24)—grab seats early if you're planning next week's holiday theater outing!",
+        youtubeEmbedId: "ICA0FzFn1eE",
+        trailerSearchQuery: "King 2026 Shah Rukh Khan official trailer"
+      },
+
       // ── ENGLISH MOVIES (NEW DEC 2026) ──────────────────────────────────────
       {
         id: "ray-gunn-2026",
@@ -2166,6 +2348,7 @@
       modalSubtitle: document.getElementById("modal-subtitle"),
       trailerStage: document.getElementById("trailer-stage"),
       modalYoutubeLink: document.getElementById("modal-youtube-link"),
+      modalShowtimesLink: document.getElementById("modal-showtimes-link"),
       modalWatchlistBtn: document.getElementById("modal-watchlist-btn"),
       modalRerollBtn: document.getElementById("modal-reroll-btn"),
       trailerNote: document.getElementById("trailer-note"),
@@ -2204,6 +2387,9 @@
       const raw = String(value || "").trim().toLowerCase();
       if (raw.includes("netflix")) return "Netflix";
       if (raw.includes("prime") || raw.includes("amazon")) return "Amazon Prime";
+      if (raw.includes("theater") || raw.includes("theatre") || raw.includes("cinema") || raw.includes("imax")) {
+        return "In Theaters";
+      }
       return "IPTV / Other";
     }
 
@@ -2260,12 +2446,16 @@
     function getPlatformStyle(platform) {
       if (platform === "Netflix") return { cls: "platform-netflix", dot: "dot-netflix" };
       if (platform === "Amazon Prime") return { cls: "platform-prime", dot: "dot-prime" };
+      if (platform === "In Theaters") return { cls: "platform-theater", dot: "dot-theater" };
       return { cls: "platform-iptv", dot: "dot-iptv" };
     }
 
     function getPlatformLabel(item) {
       if (item.platform === "IPTV / Other" && item.subPlatform) {
         return `IPTV · ${item.subPlatform}`;
+      }
+      if (item.platform === "In Theaters" && item.subPlatform) {
+        return `In Theaters · ${item.subPlatform}`;
       }
       return item.platform;
     }
@@ -2687,6 +2877,12 @@
       buildTrailerStage(item);
 
       els.modalYoutubeLink.href = getYoutubeSearchUrl(item);
+      if (item.platform === "In Theaters") {
+        els.modalShowtimesLink.href = `https://www.google.com/search?q=${encodeURIComponent(`${item.title} ${item.year} showtimes near me`)}`;
+        els.modalShowtimesLink.style.display = "inline-flex";
+      } else {
+        els.modalShowtimesLink.style.display = "none";
+      }
       syncModalWatchlistButton(item);
       els.modalRerollBtn.style.display = isSurprise && getFilteredItems().length > 1 ? "inline-flex" : "none";
 
@@ -2817,19 +3013,20 @@
       state.isCustomCatalog = false;
       els.jsonInput.value = "";
       resetAllFilters();
-      setDrawerStatus("Restored the built-in 20-title default catalog.", "success");
+      setDrawerStatus(`Restored the built-in ${state.catalog.length}-title default catalog.`, "success");
       showToast("Restored default catalog");
+      loadLiveCatalogFeed();
     }
 
-    const FRIDAY_PROMPT_TEMPLATE = `Give me 16–20 weekend movie and web series picks evenly balanced across English & Hindi, Movies & Web Series, and Netflix, Amazon Prime, and IPTV / Other (Apple TV+, SonyLIV, Crave, Disney+, Zee5).
+    const FRIDAY_PROMPT_TEMPLATE = `Give me 20–28 weekend movie and web series picks evenly balanced across English & Hindi, Movies & Web Series, and Netflix, Amazon Prime, IPTV / Other (Apple TV+, SonyLIV, Crave, Disney+, ZEE5), and In Theaters (now playing or opening this weekend).
 
 Return ONLY a valid JSON array with this exact schema for each item:
 {
   "id": "unique-slug-year",
   "title": "Title Name",
-  "year": 2025,
-  "platform": "Netflix" | "Amazon Prime" | "IPTV / Other",
-  "subPlatform": "Apple TV+ / SonyLIV / Crave / Zee5 (optional, only for IPTV / Other)",
+  "year": 2026,
+  "platform": "Netflix" | "Amazon Prime" | "IPTV / Other" | "In Theaters",
+  "subPlatform": "Apple TV+ / SonyLIV / Crave / ZEE5 / IMAX / Now Playing / Opens Dec 24 (optional)",
   "language": "English" | "Hindi",
   "format": "Movie" | "Web Series",
   "durationOrEpisodes": "2h 10m" or "1 Season · 8 Episodes",

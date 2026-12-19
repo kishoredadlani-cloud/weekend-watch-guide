@@ -1,8 +1,287 @@
 {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-19",
   "edition": "Weekend of Dec 18–20, 2026",
   "region": "CA",
   "items": [
+    {
+      "id": "avengers-doomsday-2026",
+      "title": "Avengers: Doomsday",
+      "year": 2026,
+      "platform": "In Theaters",
+      "subPlatform": "IMAX & 3D",
+      "language": "English",
+      "format": "Movie",
+      "durationOrEpisodes": "2h 31m · Opened Dec 18",
+      "mood": "Action / Sci-Fi",
+      "genres": [
+        "Superhero",
+        "Action",
+        "Sci-Fi Epic"
+      ],
+      "cast": [
+        "Robert Downey Jr.",
+        "Chris Evans",
+        "Chris Hemsworth"
+      ],
+      "keywords": [
+        "theater",
+        "theatre",
+        "cinema",
+        "imax",
+        "marvel",
+        "new",
+        "december 2026",
+        "blockbuster"
+      ],
+      "intro": "Robert Downey Jr. and Chris Evans return to the MCU as Earth's mightiest heroes collide across the multiverse against Doctor Doom in Marvel's colossal holiday event.",
+      "whyWatch": "The biggest theatrical event of December—book IMAX or Dolby seats for a big-screen crowd experience this weekend.",
+      "youtubeEmbedId": "Wb8Tq_HD4E8",
+      "trailerSearchQuery": "Avengers Doomsday 2026 official trailer"
+    },
+    {
+      "id": "dune-part-three-2026",
+      "title": "Dune: Part Three",
+      "year": 2026,
+      "platform": "In Theaters",
+      "subPlatform": "IMAX",
+      "language": "English",
+      "format": "Movie",
+      "durationOrEpisodes": "2h 30m · Opened Dec 18",
+      "mood": "Action / Sci-Fi",
+      "genres": [
+        "Sci-Fi",
+        "Serious Epic",
+        "Drama"
+      ],
+      "cast": [
+        "Timothée Chalamet",
+        "Zendaya",
+        "Florence Pugh",
+        "Robert Pattinson"
+      ],
+      "keywords": [
+        "theater",
+        "theatre",
+        "cinema",
+        "imax",
+        "serious",
+        "denis villeneuve",
+        "new",
+        "december 2026"
+      ],
+      "intro": "Adapting Frank Herbert's Dune Messiah, Denis Villeneuve delivers the towering finale to Paul Atreides' saga as the weight of his galactic empire sparks deadly conspiracies across Arrakis.",
+      "whyWatch": "Filmed for IMAX and opening head-to-head with Doomsday—if you want awe-inspiring serious cinema on the biggest screen in town, this is the ticket.",
+      "youtubeEmbedId": "uJqaGLmZpGo",
+      "trailerSearchQuery": "Dune Part Three 2026 official trailer"
+    },
+    {
+      "id": "violent-night-2-2026",
+      "title": "Violent Night 2",
+      "year": 2026,
+      "platform": "In Theaters",
+      "subPlatform": "Now Playing",
+      "language": "English",
+      "format": "Movie",
+      "durationOrEpisodes": "1h 50m · Now Playing",
+      "mood": "Comedy / Feel-Good",
+      "genres": [
+        "Action Comedy",
+        "Holiday",
+        "Comedy"
+      ],
+      "cast": [
+        "David Harbour",
+        "Kristen Bell",
+        "Jared Harris",
+        "Joe Pantoliano"
+      ],
+      "keywords": [
+        "theater",
+        "theatre",
+        "cinema",
+        "comedy",
+        "christmas",
+        "action",
+        "december 2026"
+      ],
+      "intro": "David Harbour's brawling, no-nonsense Santa Claus is back on duty—this time teaming up with Kristen Bell when a fresh wave of ruthless holiday crooks lands straight on his naughty list.",
+      "whyWatch": "Wild, rowdy, laugh-out-loud holiday action comedy—a blast in a packed weekend theater if you want pure popcorn fun.",
+      "youtubeEmbedId": "FmM2giDwLAE",
+      "trailerSearchQuery": "Violent Night 2 2026 official trailer"
+    },
+    {
+      "id": "focker-in-law-2026",
+      "title": "Focker In-Law",
+      "year": 2026,
+      "platform": "In Theaters",
+      "subPlatform": "Now Playing",
+      "language": "English",
+      "format": "Movie",
+      "durationOrEpisodes": "1h 45m · Now Playing",
+      "mood": "Comedy / Feel-Good",
+      "genres": [
+        "Family Comedy",
+        "Comedy"
+      ],
+      "cast": [
+        "Ben Stiller",
+        "Robert De Niro",
+        "Owen Wilson",
+        "Ariana Grande"
+      ],
+      "keywords": [
+        "theater",
+        "theatre",
+        "cinema",
+        "comedy",
+        "funny",
+        "meet the parents",
+        "december 2026"
+      ],
+      "intro": "The Circle of Trust expands to a new generation when Greg and Pam's son Henry introduces his fiancée to the famously chaotic Focker and Byrnes clan—with Jack Byrnes watching every move.",
+      "whyWatch": "Classic big-screen ensemble laughs with Ben Stiller, Robert De Niro, and Ariana Grande—an easy, crowd-pleasing theater comedy.",
+      "youtubeEmbedId": "vyISuWUWcFs",
+      "trailerSearchQuery": "Focker In-Law 2026 official trailer"
+    },
+    {
+      "id": "disneys-hexed-2026",
+      "title": "Disney's Hexed",
+      "year": 2026,
+      "platform": "In Theaters",
+      "subPlatform": "Now Playing",
+      "language": "English",
+      "format": "Movie",
+      "durationOrEpisodes": "1h 49m · Now Playing",
+      "mood": "Family Watch",
+      "genres": [
+        "Animation",
+        "Fantasy",
+        "Family"
+      ],
+      "cast": [
+        "Hailee Steinfeld",
+        "Walt Disney Animation"
+      ],
+      "keywords": [
+        "theater",
+        "theatre",
+        "cinema",
+        "kids",
+        "family",
+        "disney",
+        "animated",
+        "december 2026"
+      ],
+      "intro": "Walt Disney Animation Studios' magical holiday feature whisks audiences into Hexe, a vibrant world of witches where an awkward teenager discovers hidden powers that turn everyday life upside down.",
+      "whyWatch": "Bright, whimsical, and tailored for a cozy weekend family matinee with kids and adults alike.",
+      "youtubeEmbedId": "KXO21xZdUaM",
+      "trailerSearchQuery": "Disneys Hexed 2026 official trailer"
+    },
+    {
+      "id": "eetha-2026",
+      "title": "Eetha",
+      "year": 2026,
+      "platform": "In Theaters",
+      "subPlatform": "Now Playing",
+      "language": "Hindi",
+      "format": "Movie",
+      "durationOrEpisodes": "2h 22m · Now Playing",
+      "mood": "Drama / Biopic",
+      "genres": [
+        "Musical Biopic",
+        "Serious Drama",
+        "Biopic"
+      ],
+      "cast": [
+        "Shraddha Kapoor",
+        "Randeep Hooda"
+      ],
+      "keywords": [
+        "theater",
+        "theatre",
+        "cinema",
+        "serious",
+        "bollywood",
+        "lavani",
+        "biopic",
+        "december 2026"
+      ],
+      "intro": "Directed by Laxman Utekar, this richly mounted Hindi musical biopic brings to life the extraordinary journey, grit, and artistry of legendary Lavani and Tamasha performer Vithabai Bhau.",
+      "whyWatch": "Shraddha Kapoor and Randeep Hooda shine in a soulful, vibrant big-screen Hindi biopic earning strong word-of-mouth in cinemas right now.",
+      "youtubeEmbedId": "nCa4BGy3MJ8",
+      "trailerSearchQuery": "Eetha 2026 Shraddha Kapoor official trailer"
+    },
+    {
+      "id": "maatrubhumi-2026",
+      "title": "Maatrubhumi: May War Rest in Peace",
+      "year": 2026,
+      "platform": "In Theaters",
+      "subPlatform": "Now Playing",
+      "language": "Hindi",
+      "format": "Movie",
+      "durationOrEpisodes": "2h 28m · Now Playing",
+      "mood": "Drama / Biopic",
+      "genres": [
+        "War Drama",
+        "Serious",
+        "Action"
+      ],
+      "cast": [
+        "Salman Khan",
+        "Chitrangda Singh"
+      ],
+      "keywords": [
+        "theater",
+        "theatre",
+        "cinema",
+        "serious",
+        "bollywood",
+        "war",
+        "galwan",
+        "december 2026"
+      ],
+      "intro": "Inspired by the harrowing 2020 Galwan Valley standoff, director Apoorva Lakhia's big-screen war drama spotlights courage, sacrifice, and brotherhood in the high Himalayan frontier.",
+      "whyWatch": "A serious, emotionally charged theatrical Hindi war drama built for big-screen scale and sound.",
+      "youtubeEmbedId": "fA8-gXDoAk8",
+      "trailerSearchQuery": "Maatrubhumi 2026 Salman Khan official trailer"
+    },
+    {
+      "id": "king-srk-2026",
+      "title": "King",
+      "year": 2026,
+      "platform": "In Theaters",
+      "subPlatform": "Opens Dec 24",
+      "language": "Hindi",
+      "format": "Movie",
+      "durationOrEpisodes": "Opens Dec 24 · Advance Tickets",
+      "mood": "Action / Sci-Fi",
+      "genres": [
+        "Action Thriller",
+        "Serious",
+        "Bollywood"
+      ],
+      "cast": [
+        "Shah Rukh Khan",
+        "Deepika Padukone",
+        "Suhana Khan",
+        "Jaideep Ahlawat"
+      ],
+      "keywords": [
+        "theater",
+        "theatre",
+        "cinema",
+        "serious",
+        "srk",
+        "siddharth anand",
+        "upcoming",
+        "advance tickets",
+        "december 2026"
+      ],
+      "intro": "Shah Rukh Khan reunites with Pathaan director Siddharth Anand in a sleek, high-octane action thriller where a menacing underworld mentor and his protégé face a ruthless syndicate.",
+      "whyWatch": "Advance bookings just opened for Christmas Eve (Dec 24)—grab seats early if you're planning next week's holiday theater outing!",
+      "youtubeEmbedId": "ICA0FzFn1eE",
+      "trailerSearchQuery": "King 2026 Shah Rukh Khan official trailer"
+    },
     {
       "id": "ray-gunn-2026",
       "title": "Ray Gunn",

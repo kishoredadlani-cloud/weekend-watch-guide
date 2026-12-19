@@ -209,8 +209,114 @@ async function discoverBucket({ mediaType, language, origLang, watchRegion, prov
   return picked;
 }
 
+async function discoverTheaterBucket({ language, origLang, region, limit, seenIds }) {
+  const now = new Date();
+  const minDate = new Date(now);
+  minDate.setUTCDate(minDate.getUTCDate() - 35);
+  const maxDate = new Date(now);
+  maxDate.setUTCDate(maxDate.getUTCDate() + 10);
+
+  const data = await tmdbFetch("/discover/movie", {
+    language: "en-US",
+    sort_by: "popularity.desc",
+    region,
+    with_original_language: origLang,
+    with_release_type: "2|3",
+    "release_date.gte": formatDateISO(minDate),
+    "release_date.lte": formatDateISO(maxDate),
+    page: 1
+  });
+
+  const todayIso = formatDateISO(now);
+  const fmtShort = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
+  const picked = [];
+
+  for (const row of data.results || []) {
+    if (picked.length >= limit) break;
+    const key = `movie-${row.id}`;
+    if (seenIds.has(key)) continue;
+    if (!row.overview || row.overview.trim().length < 30) continue;
+
+    seenIds.add(key);
+
+    try {
+      const details = await tmdbFetch(`/movie/${row.id}`, {
+        append_to_response: "credits,videos"
+      });
+
+      const title = details.title || row.title;
+      const dateStr = details.release_date || row.release_date || todayIso;
+      const year = Number(dateStr.slice(0, 4)) || now.getUTCFullYear();
+      const isUpcoming = dateStr > todayIso;
+      const prettyDate = dateStr ? fmtShort.format(new Date(`${dateStr}T12:00:00Z`)) : "";
+      const subPlatform = isUpcoming && prettyDate ? `Opens ${prettyDate}` : "Now Playing";
+      const runtimeLabel = formatDuration("movie", details);
+      const durationOrEpisodes = isUpcoming && prettyDate
+        ? `Opens ${prettyDate} · Advance Tickets`
+        : `${runtimeLabel} · Now Playing`;
+
+      const genres = (details.genres || []).map((g) => g.name).filter(Boolean).slice(0, 3);
+      const cast = (details.credits?.cast || []).slice(0, 4).map((c) => c.name).filter(Boolean);
+      const mood = classifyMood(genres);
+      const youtubeEmbedId = pickTrailerId(details.videos?.results || []);
+      const isComedy = mood === "Comedy / Feel-Good";
+      const isSerious = mood === "Thriller / Suspense" || mood === "Drama / Biopic";
+
+      picked.push({
+        id: `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}-${year}`,
+        title,
+        year,
+        platform: "In Theaters",
+        subPlatform,
+        language,
+        format: "Movie",
+        durationOrEpisodes,
+        mood,
+        genres: genres.length > 0 ? genres : [isComedy ? "Comedy" : "Drama"],
+        cast,
+        keywords: [
+          "theater",
+          "theatre",
+          "cinema",
+          "new",
+          String(year),
+          isComedy ? "comedy" : "",
+          isSerious ? "serious" : "",
+          isUpcoming ? "upcoming" : "now playing"
+        ].filter(Boolean),
+        intro: trimIntro(details.overview),
+        whyWatch: isUpcoming
+          ? `Opening soon in theaters (${prettyDate})—watch the trailer now and book seats early if you're planning a cinema outing.`
+          : `Playing on the big screen right now—${buildWhyWatch(mood, language, "Movie", Number(details.vote_average || 0)).replace(/^[A-Z]/, c => c.toLowerCase())}`,
+        youtubeEmbedId,
+        trailerSearchQuery: `${title} ${year} official trailer`
+      });
+    } catch (err) {
+      console.warn(`Skipping theater ${key}: ${err.message}`);
+    }
+  }
+  return picked;
+}
+
 async function main() {
   const seenIds = new Set();
+  const items = [];
+
+  // Theatrical Releases (Now Playing & Opening Soon — 8 picks)
+  const theaterPlan = [
+    { language: "English", origLang: "en", region: "CA", limit: 5 },
+    { language: "Hindi", origLang: "hi", region: "IN", limit: 3 }
+  ];
+
+  for (const bucket of theaterPlan) {
+    try {
+      const batch = await discoverTheaterBucket({ ...bucket, seenIds });
+      items.push(...batch);
+    } catch (err) {
+      console.warn(`Theater bucket failed (${bucket.language}): ${err.message}`);
+    }
+  }
+
   const plan = [
     // English Movies (5)
     { mediaType: "movie", language: "English", origLang: "en", watchRegion: "CA", provider: PROVIDERS.netflix, limit: 2 },
@@ -233,7 +339,6 @@ async function main() {
     { mediaType: "tv", language: "Hindi", origLang: "hi", watchRegion: "IN", provider: PROVIDERS.sonyliv, limit: 1 }
   ];
 
-  const items = [];
   for (const bucket of plan) {
     try {
       const batch = await discoverBucket({ ...bucket, seenIds });
