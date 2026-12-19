@@ -622,7 +622,8 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 18px 18px 16px;
+      overflow: hidden;
+      padding: 0;
       box-shadow: var(--shadow-card);
       transition: transform 220ms var(--ease-out), background-color 200ms ease, border-color 200ms ease, box-shadow 220ms var(--ease-out);
       cursor: pointer;
@@ -635,13 +636,127 @@
       box-shadow: var(--shadow-card-hover);
     }
 
+    .card-poster {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1b2232 0%, #10141d 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .card-poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 380ms var(--ease-out), opacity 220ms ease;
+    }
+
+    .title-card:hover .card-poster-img {
+      transform: scale(1.045);
+    }
+
+    .card-poster::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(13, 15, 20, 0.56) 0%, rgba(13, 15, 20, 0.05) 42%, rgba(13, 15, 20, 0.72) 100%);
+      pointer-events: none;
+    }
+
+    .card-poster-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 20px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 35%, rgba(229, 169, 60, 0.14), rgba(16, 20, 29, 0.96) 72%);
+      color: var(--text-secondary);
+    }
+
+    .card-poster.is-fallback .card-poster-img {
+      display: none;
+    }
+
+    .card-poster.is-fallback .card-poster-fallback {
+      display: flex;
+    }
+
+    .card-poster-fallback-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.25;
+      max-width: 90%;
+    }
+
+    .card-poster-play {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(13, 15, 20, 0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      opacity: 0.88;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    }
+
+    .title-card:hover .card-poster-play {
+      background: var(--accent);
+      border-color: transparent;
+      color: var(--accent-ink);
+      opacity: 1;
+    }
+
     .card-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 13px;
+      gap: 6px;
       flex-wrap: wrap;
+      pointer-events: none;
+    }
+
+    .card-top .platform-badge,
+    .card-top .lang-pill {
+      background-color: rgba(13, 15, 20, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-top .lang-pill {
+      color: var(--text-primary);
+    }
+
+    .card-body {
+      padding: 15px 17px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
 
     .platform-badge {
@@ -2570,6 +2685,9 @@
       const rawEmbed = String(entry.youtubeEmbedId || "").trim();
       const youtubeEmbedId = /^[a-zA-Z0-9_-]{11}$/.test(rawEmbed) ? rawEmbed : "";
 
+      const rawPoster = String(entry.posterUrl || "").trim();
+      const posterUrl = /^https?:\/\//i.test(rawPoster) ? rawPoster : "";
+
       return {
         id,
         title,
@@ -2585,9 +2703,47 @@
         keywords,
         intro: String(entry.intro || "No synopsis provided.").trim(),
         whyWatch: String(entry.whyWatch || "A great pick for your weekend queue.").trim(),
+        posterUrl,
         youtubeEmbedId,
         trailerSearchQuery: String(entry.trailerSearchQuery || `${title} ${year} official trailer`).trim()
       };
+    }
+
+    function getPosterCandidates(item) {
+      const urls = [];
+      if (item.posterUrl) urls.push(item.posterUrl);
+      if (item.youtubeEmbedId) {
+        urls.push(`https://i.ytimg.com/vi/${encodeURIComponent(item.youtubeEmbedId)}/maxresdefault.jpg`);
+        urls.push(`https://i.ytimg.com/vi/${encodeURIComponent(item.youtubeEmbedId)}/mqdefault.jpg`);
+      }
+      return urls;
+    }
+
+    function wirePosterFallback(posterWrap, imgEl, candidates) {
+      if (!imgEl || candidates.length === 0) {
+        posterWrap.classList.add("is-fallback");
+        return;
+      }
+
+      let idx = 0;
+      const tryNext = () => {
+        idx += 1;
+        if (idx < candidates.length) {
+          imgEl.src = candidates[idx];
+        } else {
+          posterWrap.classList.add("is-fallback");
+        }
+      };
+
+      imgEl.addEventListener("error", tryNext);
+      imgEl.addEventListener("load", () => {
+        // YouTube returns a 120x90 placeholder image when maxresdefault.jpg does not exist
+        if (imgEl.src.includes("maxresdefault.jpg") && imgEl.naturalWidth <= 120) {
+          tryNext();
+        }
+      });
+
+      imgEl.src = candidates[0];
     }
 
     function getPlatformStyle(platform) {
@@ -2852,53 +3008,78 @@
         article.className = "title-card";
         article.dataset.id = item.id;
         article.innerHTML = `
-          <div class="card-top">
-            <span class="platform-badge ${plat.cls}">
-              <span class="platform-dot ${plat.dot}" aria-hidden="true"></span>
-              ${escapeHtml(getPlatformLabel(item))}
-            </span>
-            <span class="lang-pill">${escapeHtml(item.language)}</span>
-          </div>
-
-          <div class="card-header">
-            <div class="card-title-row">
-              <h3 class="card-title">
-                <button type="button" class="card-title-btn" data-action="open-modal">${escapeHtml(item.title)}</button>
-              </h3>
-              <span class="card-year">${escapeHtml(item.year)}</span>
+          <div class="card-poster">
+            <img
+              class="card-poster-img"
+              alt="${escapeHtml(item.title)} (${escapeHtml(item.year)}) poster"
+              loading="lazy"
+              decoding="async"
+              referrerpolicy="no-referrer"
+            />
+            <div class="card-poster-fallback" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"></rect>
+                <polygon points="10,9 15.5,12 10,15" fill="currentColor" stroke="none"></polygon>
+              </svg>
+              <span class="card-poster-fallback-title">${escapeHtml(item.title)}</span>
             </div>
-            <div class="card-specs">
-              <span>${escapeHtml(item.format)}</span>
-              <span class="spec-sep" aria-hidden="true">•</span>
-              <span>${escapeHtml(item.durationOrEpisodes)}</span>
+            <div class="card-top">
+              <span class="platform-badge ${plat.cls}">
+                <span class="platform-dot ${plat.dot}" aria-hidden="true"></span>
+                ${escapeHtml(getPlatformLabel(item))}
+              </span>
+              <span class="lang-pill">${escapeHtml(item.language)}</span>
             </div>
+            <span class="card-poster-play" aria-hidden="true">${playIcon()}<span>Trailer</span></span>
           </div>
 
-          <div class="card-tags">
-            <span class="mood-tag">${escapeHtml(item.mood)}</span>
-            ${genresHtml}
-          </div>
+          <div class="card-body">
+            <div class="card-header">
+              <div class="card-title-row">
+                <h3 class="card-title">
+                  <button type="button" class="card-title-btn" data-action="open-modal">${escapeHtml(item.title)}</button>
+                </h3>
+                <span class="card-year">${escapeHtml(item.year)}</span>
+              </div>
+              <div class="card-specs">
+                <span>${escapeHtml(item.format)}</span>
+                <span class="spec-sep" aria-hidden="true">•</span>
+                <span>${escapeHtml(item.durationOrEpisodes)}</span>
+              </div>
+            </div>
 
-          <p class="card-intro">${escapeHtml(item.intro)}</p>
-          ${castLine}
+            <div class="card-tags">
+              <span class="mood-tag">${escapeHtml(item.mood)}</span>
+              ${genresHtml}
+            </div>
 
-          <div class="card-actions">
-            <button type="button" class="card-btn card-btn-trailer" data-action="open-modal">
-              ${playIcon()}
-              <span>Watch Trailer</span>
-            </button>
-            <button
-              type="button"
-              class="card-btn card-btn-save"
-              data-action="toggle-save"
-              aria-pressed="${saved}"
-              aria-label="${saved ? `Remove ${escapeHtml(item.title)} from watchlist` : `Add ${escapeHtml(item.title)} to watchlist`}"
-            >
-              ${bookmarkIcon(saved)}
-              <span>${saved ? "Saved" : "Watchlist"}</span>
-            </button>
+            <p class="card-intro">${escapeHtml(item.intro)}</p>
+            ${castLine}
+
+            <div class="card-actions">
+              <button type="button" class="card-btn card-btn-trailer" data-action="open-modal">
+                ${playIcon()}
+                <span>Watch Trailer</span>
+              </button>
+              <button
+                type="button"
+                class="card-btn card-btn-save"
+                data-action="toggle-save"
+                aria-pressed="${saved}"
+                aria-label="${saved ? `Remove ${escapeHtml(item.title)} from watchlist` : `Add ${escapeHtml(item.title)} to watchlist`}"
+              >
+                ${bookmarkIcon(saved)}
+                <span>${saved ? "Saved" : "Watchlist"}</span>
+              </button>
+            </div>
           </div>
         `;
+
+        wirePosterFallback(
+          article.querySelector(".card-poster"),
+          article.querySelector(".card-poster-img"),
+          getPosterCandidates(item)
+        );
 
         fragment.appendChild(article);
       });
@@ -3183,6 +3364,7 @@ Return ONLY a valid JSON array with this exact schema for each item:
   "keywords": ["tag1", "tag2"],
   "intro": "2-3 crisp, spoiler-free sentences about the premise.",
   "whyWatch": "1-2 sentences on why it's great for this weekend.",
+  "posterUrl": "https://... optional poster/backdrop image URL (defaults to YouTube trailer key art)",
   "youtubeEmbedId": "11-char YouTube ID or empty string",
   "trailerSearchQuery": "Title Year official trailer"
 }`;

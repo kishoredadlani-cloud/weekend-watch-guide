@@ -178,6 +178,10 @@ async function discoverBucket({ mediaType, language, origLang, watchRegion, prov
       const isComedy = mood === "Comedy / Feel-Good";
       const isSerious = mood === "Thriller / Suspense" || mood === "Drama / Biopic";
 
+      const posterUrl = details.backdrop_path
+        ? `https://image.tmdb.org/t/p/w780${details.backdrop_path}`
+        : (details.poster_path ? `https://image.tmdb.org/t/p/w500${details.poster_path}` : "");
+
       picked.push({
         id: `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}-${year}`,
         title,
@@ -199,6 +203,7 @@ async function discoverBucket({ mediaType, language, origLang, watchRegion, prov
         ].filter(Boolean),
         intro: trimIntro(details.overview),
         whyWatch: buildWhyWatch(mood, language, mediaType === "movie" ? "Movie" : "Web Series", Number(details.vote_average || 0)),
+        posterUrl,
         youtubeEmbedId,
         trailerSearchQuery: `${title} ${year} official trailer`
       });
@@ -261,6 +266,9 @@ async function discoverTheaterBucket({ language, origLang, region, limit, seenId
       const youtubeEmbedId = pickTrailerId(details.videos?.results || []);
       const isComedy = mood === "Comedy / Feel-Good";
       const isSerious = mood === "Thriller / Suspense" || mood === "Drama / Biopic";
+      const posterUrl = details.backdrop_path
+        ? `https://image.tmdb.org/t/p/w780${details.backdrop_path}`
+        : (details.poster_path ? `https://image.tmdb.org/t/p/w500${details.poster_path}` : "");
 
       picked.push({
         id: `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}-${year}`,
@@ -288,6 +296,7 @@ async function discoverTheaterBucket({ language, origLang, region, limit, seenId
         whyWatch: isUpcoming
           ? `Opening soon in theaters (${prettyDate})—watch the trailer now and book seats early if you're planning a cinema outing.`
           : `Playing on the big screen right now—${buildWhyWatch(mood, language, "Movie", Number(details.vote_average || 0)).replace(/^[A-Z]/, c => c.toLowerCase())}`,
+        posterUrl,
         youtubeEmbedId,
         trailerSearchQuery: `${title} ${year} official trailer`
       });

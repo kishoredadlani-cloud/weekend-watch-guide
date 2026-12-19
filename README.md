@@ -5,6 +5,7 @@ A sleek, zero-dependency dark-mode cinema dashboard for picking **English, Hindi
 **Live Shareable Link:** https://kishoredadlani-cloud.github.io/weekend-watch-guide/
 
 ## Features
+- **Visual Poster Banners:** Every selection card displays 16:9 movie/series key art (using official TMDB artwork when available, falling back automatically to official YouTube trailer banners and a clean offline cinema card).
 - **Streaming + In Theaters:** Browse what's streaming at home alongside what's **Now Playing / Opening in Theaters** (complete with a **Find Showtimes** shortcut in the detail modal).
 - **Live Search & Multi-Select Filters:** Filter by Platform (multi-select), Language (`English` / `Hindi` / `Tamil`), Format (`Movie` / `Web Series`), Mood (`Thriller / Suspense`, `Comedy / Feel-Good`, `Drama / Biopic`, `Action / Sci-Fi`, `Family Watch`), or search keywords like `serious`, `comedy`, `theater`, `imax`, cast names, or genres.
 - **Watchlist Persistence:** Save weekend picks locally in your browser (`localStorage`).
