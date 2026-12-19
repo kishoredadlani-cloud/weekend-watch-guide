@@ -1,0 +1,3064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weekend Watch Guide — Movie &amp; Web Series Curator</title>
+  <meta name="description" content="A dark-mode cinema dashboard for curating English and Hindi movies and web series across Netflix, Amazon Prime Video, and IPTV/Other streaming services." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161a23'/%3E%3Cpath d='M9 10.5A2.5 2.5 0 0 1 11.5 8h9A2.5 2.5 0 0 1 23 10.5v11a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 9 21.5v-11Z' fill='none' stroke='%23e5a93c' stroke-width='2'/%3E%3Cpath d='m14 12.8 5.5 3.2-5.5 3.2v-6.4Z' fill='%23e5a93c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #0d0f14;
+      --bg-header: rgba(13, 15, 20, 0.86);
+      --bg-surface: #131720;
+      --bg-card: #161a23;
+      --bg-card-hover: #1b202c;
+      --bg-control: #1a1f2b;
+      --bg-control-hover: #222838;
+      --bg-modal: #141821;
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-medium: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.22);
+
+      --text-primary: #f2f4f8;
+      --text-secondary: #a4acc0;
+      --text-muted: #70788f;
+
+      --accent: #e5a93c;
+      --accent-hover: #f0bc58;
+      --accent-ink: #13100a;
+      --accent-soft: rgba(229, 169, 60, 0.14);
+      --accent-soft-border: rgba(229, 169, 60, 0.34);
+
+      --netflix-bg: rgba(229, 9, 20, 0.15);
+      --netflix-fg: #ff7a80;
+      --netflix-dot: #e50914;
+
+      --prime-bg: rgba(0, 168, 225, 0.15);
+      --prime-fg: #66ccff;
+      --prime-dot: #00a8e1;
+
+      --iptv-bg: rgba(20, 184, 166, 0.15);
+      --iptv-fg: #5eead4;
+      --iptv-dot: #14b8a6;
+
+      --danger-fg: #fca5a5;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --success-fg: #86efac;
+      --success-bg: rgba(34, 197, 94, 0.14);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+
+      --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 4px 18px rgba(0, 0, 0, 0.28);
+      --shadow-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 16px 36px rgba(0, 0, 0, 0.45);
+      --shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+      --font-display: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-primary);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 75% 32% at 50% 0%, rgba(229, 169, 60, 0.065), transparent 72%),
+        radial-gradient(ellipse 50% 24% at 85% 6%, rgba(0, 168, 225, 0.035), transparent 65%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ========================
+       Sticky Header
+    ======================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: grid;
+      grid-template-columns: auto minmax(220px, 1fr) auto;
+      align-items: center;
+      gap: 16px;
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #212635, #141822);
+      border: 1px solid var(--border-medium);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.35);
+      color: var(--accent);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      justify-self: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 70px 0 42px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-control);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:hover {
+      border-color: var(--border-medium);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-soft-border);
+      background: #1d2230;
+      box-shadow: 0 0 0 3px rgba(229, 169, 60, 0.14);
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      border-radius: 5px;
+      padding: 2px 6px;
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .search-clear:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--text-primary);
+    }
+
+    .search-wrap.has-value .search-clear {
+      display: flex;
+    }
+
+    .search-wrap.has-value .search-kbd {
+      display: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-control);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 160ms ease, border-color 160ms ease, transform 160ms var(--ease-out), color 160ms ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-control-hover);
+      border-color: var(--border-medium);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: var(--accent-ink);
+      box-shadow: 0 4px 14px rgba(229, 169, 60, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: transparent;
+      color: var(--accent-ink);
+    }
+
+    .btn-watchlist[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft-border);
+      color: var(--accent-hover);
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 21px;
+      height: 21px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .btn-watchlist[aria-pressed="true"] .count-badge {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* ========================
+       Main Workspace & Filters
+    ======================== */
+    main {
+      flex: 1;
+      padding: 22px 0 56px;
+    }
+
+    .filter-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      margin-bottom: 20px;
+    }
+
+    .filter-mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .filter-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 24px;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      margin-right: 4px;
+      min-width: 68px;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+    }
+
+    .pill:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--border-medium);
+      color: var(--text-primary);
+    }
+
+    .pill[aria-pressed="true"] {
+      background: var(--text-primary);
+      border-color: var(--text-primary);
+      color: #0d0f14;
+      font-weight: 600;
+    }
+
+    .pill[data-platform="Netflix"][aria-pressed="true"] {
+      background: var(--netflix-bg);
+      border-color: rgba(229, 9, 20, 0.5);
+      color: var(--netflix-fg);
+    }
+
+    .pill[data-platform="Amazon Prime"][aria-pressed="true"] {
+      background: var(--prime-bg);
+      border-color: rgba(0, 168, 225, 0.5);
+      color: var(--prime-fg);
+    }
+
+    .pill[data-platform="IPTV / Other"][aria-pressed="true"] {
+      background: var(--iptv-bg);
+      border-color: rgba(20, 184, 166, 0.5);
+      color: var(--iptv-fg);
+    }
+
+    .platform-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-netflix { background: var(--netflix-dot); }
+    .dot-prime { background: var(--prime-dot); }
+    .dot-iptv { background: var(--iptv-dot); }
+
+    .results-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 0 2px;
+    }
+
+    .results-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .results-counter {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .results-counter strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .mode-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid var(--accent-soft-border);
+    }
+
+    .results-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sort-select {
+      height: 34px;
+      padding: 0 30px 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-control);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a4acc0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+      appearance: none;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .sort-select:hover {
+      border-color: var(--border-medium);
+      color: var(--text-primary);
+    }
+
+    .btn-ghost {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-medium);
+      color: var(--text-primary);
+    }
+
+    .btn-ghost:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+
+    .btn-reset-active {
+      border-color: var(--accent-soft-border);
+      color: var(--accent-hover);
+      background: rgba(229, 169, 60, 0.08);
+    }
+
+    /* ========================
+       Curated Title Card Grid
+    ======================== */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (min-width: 680px) {
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1060px) {
+      .catalog-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1420px) {
+      .catalog-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .title-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-card);
+      transition: transform 220ms var(--ease-out), background-color 200ms ease, border-color 200ms ease, box-shadow 220ms var(--ease-out);
+      cursor: pointer;
+    }
+
+    .title-card:hover {
+      transform: translateY(-3px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-medium);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 13px;
+      flex-wrap: wrap;
+    }
+
+    .platform-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+
+    .platform-netflix {
+      background: var(--netflix-bg);
+      color: var(--netflix-fg);
+    }
+
+    .platform-prime {
+      background: var(--prime-bg);
+      color: var(--prime-fg);
+    }
+
+    .platform-iptv {
+      background: var(--iptv-bg);
+      color: var(--iptv-fg);
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .card-header {
+      margin-bottom: 10px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .card-title-btn {
+      padding: 0;
+      border: none;
+      background: none;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      line-height: inherit;
+      transition: color 150ms ease;
+    }
+
+    .title-card:hover .card-title-btn {
+      color: var(--accent-hover);
+    }
+
+    .card-year {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .card-specs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .spec-sep {
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .mood-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+
+    .genre-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.73rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text-secondary);
+    }
+
+    .card-intro {
+      margin: 0 0 12px;
+      font-size: 0.88rem;
+      line-height: 1.56;
+      color: #c2c8d8;
+    }
+
+    .card-cast {
+      margin: 0 0 16px;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-cast strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .card-btn-trailer:hover {
+      background: var(--accent);
+      border-color: transparent;
+      color: var(--accent-ink);
+    }
+
+    .card-btn-save {
+      padding: 0 12px;
+      color: var(--text-secondary);
+    }
+
+    .card-btn-save:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--border-medium);
+      color: var(--text-primary);
+    }
+
+    .card-btn-save[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft-border);
+      color: var(--accent-hover);
+    }
+
+    /* ========================
+       Empty State
+    ======================== */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 24px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-medium);
+      border-radius: var(--radius-lg);
+    }
+
+    .empty-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .empty-state p {
+      margin: 0 auto 20px;
+      max-width: 440px;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    /* ========================
+       Detail & Trailer Modal
+    ======================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(7, 9, 13, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 200ms ease, visibility 200ms ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 790px;
+      max-height: 92vh;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+      background: var(--bg-modal);
+      border: 1px solid var(--border-medium);
+      border-radius: 18px;
+      box-shadow: var(--shadow-modal);
+      transform: translateY(12px) scale(0.985);
+      transition: transform 240ms var(--ease-out);
+    }
+
+    .modal-dialog::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .modal-dialog::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .modal-dialog::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      border: 2px solid var(--bg-modal);
+    }
+
+    .modal-dialog::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .modal-backdrop.is-open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px 22px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .surprise-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .modal-subtitle {
+      margin: 6px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--border-medium);
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      padding: 18px 22px 24px;
+    }
+
+    .trailer-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #080a0f;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+
+    .trailer-stage iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .trailer-empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 40%, rgba(229, 169, 60, 0.08), transparent 68%);
+      color: var(--text-secondary);
+    }
+
+    .trailer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .trailer-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .modal-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-youtube {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-medium);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-youtube:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--border-strong);
+    }
+
+    .modal-copy h3 {
+      margin: 0 0 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .modal-synopsis {
+      margin: 0 0 16px;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: #d6dce8;
+    }
+
+    .why-watch-box {
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(229, 169, 60, 0.09), rgba(229, 169, 60, 0.03));
+      border: 1px solid rgba(229, 169, 60, 0.22);
+      border-left: 3px solid var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .why-watch-box h3 {
+      color: var(--accent-hover);
+      margin-bottom: 6px;
+    }
+
+    .why-watch-box p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text-primary);
+    }
+
+    .modal-meta-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* ========================
+       Footer & Weekly JSON Drawer
+    ======================== */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(16, 19, 27, 0.7);
+      padding: 20px 0 32px;
+      margin-top: auto;
+    }
+
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-note {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .json-drawer {
+      margin-top: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: none;
+    }
+
+    .json-drawer.is-open {
+      display: block;
+      animation: drawerIn 200ms var(--ease-out);
+    }
+
+    @keyframes drawerIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .drawer-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .drawer-header h2 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 600;
+    }
+
+    .drawer-header p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .drawer-helpers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .json-textarea {
+      width: 100%;
+      min-height: 170px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: #0c0e13;
+      color: #dbe2f0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .json-textarea:focus {
+      outline: none;
+      border-color: var(--accent-soft-border);
+    }
+
+    .drawer-status {
+      min-height: 20px;
+      margin: 10px 0 12px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .drawer-status.is-error {
+      color: var(--danger-fg);
+      background: var(--danger-bg);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .drawer-status.is-success {
+      color: var(--success-fg);
+      background: var(--success-bg);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .drawer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drawer-actions-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ========================
+       Toast Notification
+    ======================== */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 150;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(360px, calc(100vw - 32px));
+    }
+
+    .toast {
+      background: #1d2230;
+      color: var(--text-primary);
+      border: 1px solid var(--border-medium);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      animation: toastIn 220ms var(--ease-out);
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========================
+       Responsive Breakpoints
+    ======================== */
+    @media (max-width: 960px) {
+      .header-inner {
+        grid-template-columns: 1fr auto;
+        row-gap: 12px;
+      }
+
+      .search-wrap {
+        grid-column: 1 / -1;
+        order: 3;
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 14px;
+      }
+
+      .header-inner {
+        padding-top: 12px;
+        padding-bottom: 12px;
+        gap: 10px;
+      }
+
+      .brand {
+        gap: 9px;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+      }
+
+      .brand-subtitle {
+        display: none;
+      }
+
+      .brand-title {
+        font-size: 0.96rem;
+        line-height: 1.15;
+        white-space: normal;
+      }
+
+      .header-actions {
+        gap: 6px;
+      }
+
+      .btn {
+        height: 36px;
+        padding: 0 10px;
+        gap: 6px;
+        font-size: 0.78rem;
+      }
+
+      .btn-label-hide-sm {
+        display: none;
+      }
+
+      .filter-section {
+        padding: 12px 14px;
+      }
+
+      .filter-mobile-bar {
+        display: flex;
+      }
+
+      .filter-groups {
+        display: none;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .filter-section.mobile-expanded .filter-groups {
+        display: flex;
+      }
+
+      .filter-label {
+        min-width: 100%;
+        margin-bottom: 2px;
+      }
+
+      .modal-top {
+        padding: 16px 16px 12px;
+      }
+
+      .modal-body {
+        padding: 14px 16px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-home" aria-label="Weekend Watch Guide Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"></rect>
+            <path d="M7 4.5v15"></path>
+            <path d="M17 4.5v15"></path>
+            <path d="M2.5 9.5H7"></path>
+            <path d="M2.5 14.5H7"></path>
+            <path d="M17 9.5h4.5"></path>
+            <path d="M17 14.5h4.5"></path>
+            <polygon points="10.5,9.5 14.8,12 10.5,14.5" fill="currentColor" stroke="none"></polygon>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <h1 class="brand-title">Weekend Watch Guide</h1>
+          <p class="brand-subtitle">Weekend of Dec 18–20, 2026 · Movie &amp; Series Curator</p>
+        </span>
+      </a>
+
+      <div class="search-wrap" id="search-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <path d="m20 20-3.8-3.8"></path>
+          </svg>
+        </span>
+        <label for="search-input" class="sr-only">Search movies and web series</label>
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          placeholder="Search title, genre, mood, cast, or keywords..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <span class="search-kbd" aria-hidden="true">/</span>
+        <button type="button" id="search-clear" class="search-clear" aria-label="Clear search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="watchlist-toggle"
+          class="btn btn-watchlist"
+          aria-pressed="false"
+          title="View your saved watchlist"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span class="btn-label-hide-sm">Watchlist</span>
+          <span class="count-badge" id="watchlist-count">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="surprise-btn"
+          class="btn btn-primary"
+          title="Pick a random title from the currently filtered list"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <circle cx="8.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"></circle>
+            <circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"></circle>
+            <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"></circle>
+            <circle cx="8.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"></circle>
+            <circle cx="15.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"></circle>
+          </svg>
+          <span>Surprise Me</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+      <!-- Interactive Multi-Filter Bar -->
+      <section class="filter-section" id="filter-section" aria-label="Catalog filters">
+        <div class="filter-mobile-bar">
+          <button
+            type="button"
+            id="mobile-filter-toggle"
+            class="btn-ghost"
+            aria-expanded="false"
+            aria-controls="filter-groups"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 6h16M7 12h10M10 18h4"></path>
+            </svg>
+            <span>Filters</span>
+            <span id="mobile-active-count" class="count-badge" style="display:none;">0</span>
+          </button>
+          <span class="footer-note" id="mobile-filter-summary">All platforms · All moods</span>
+        </div>
+
+        <div class="filter-groups" id="filter-groups">
+          <div class="filter-row">
+            <div class="filter-group" role="group" aria-label="Filter by platform (multi-select)">
+              <span class="filter-label">Platform</span>
+              <div class="pill-list" id="platform-pills">
+                <button type="button" class="pill" data-platform="All" aria-pressed="true">All</button>
+                <button type="button" class="pill" data-platform="Netflix" aria-pressed="false">
+                  <span class="platform-dot dot-netflix" aria-hidden="true"></span>Netflix
+                </button>
+                <button type="button" class="pill" data-platform="Amazon Prime" aria-pressed="false">
+                  <span class="platform-dot dot-prime" aria-hidden="true"></span>Amazon Prime
+                </button>
+                <button type="button" class="pill" data-platform="IPTV / Other" aria-pressed="false">
+                  <span class="platform-dot dot-iptv" aria-hidden="true"></span>IPTV / Other
+                </button>
+              </div>
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filter by language">
+              <span class="filter-label">Language</span>
+              <div class="pill-list" id="language-pills">
+                <button type="button" class="pill" data-language="All" aria-pressed="true">All</button>
+                <button type="button" class="pill" data-language="English" aria-pressed="false">English</button>
+                <button type="button" class="pill" data-language="Hindi" aria-pressed="false">Hindi</button>
+              </div>
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filter by format">
+              <span class="filter-label">Format</span>
+              <div class="pill-list" id="format-pills">
+                <button type="button" class="pill" data-format="All" aria-pressed="true">All</button>
+                <button type="button" class="pill" data-format="Movie" aria-pressed="false">Movie</button>
+                <button type="button" class="pill" data-format="Web Series" aria-pressed="false">Web Series</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-group" role="group" aria-label="Filter by mood or vibe">
+              <span class="filter-label">Mood</span>
+              <div class="pill-list" id="mood-pills">
+                <button type="button" class="pill" data-mood="All Moods" aria-pressed="true">All Moods</button>
+                <button type="button" class="pill" data-mood="Thriller / Suspense" aria-pressed="false">Thriller / Suspense</button>
+                <button type="button" class="pill" data-mood="Comedy / Feel-Good" aria-pressed="false">Comedy / Feel-Good</button>
+                <button type="button" class="pill" data-mood="Drama / Biopic" aria-pressed="false">Drama / Biopic</button>
+                <button type="button" class="pill" data-mood="Action / Sci-Fi" aria-pressed="false">Action / Sci-Fi</button>
+                <button type="button" class="pill" data-mood="Family Watch" aria-pressed="false">Family Watch</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Counter & Toolbar -->
+      <div class="results-toolbar">
+        <div class="results-meta">
+          <p class="results-counter" id="results-counter" aria-live="polite">
+            Showing <strong>20</strong> of <strong>20</strong> titles
+          </p>
+          <span class="mode-chip" id="watchlist-mode-chip" style="display:none;">Watchlist View</span>
+          <span class="mode-chip" id="custom-catalog-chip" style="display:none;">Custom Weekly Guide</span>
+        </div>
+
+        <div class="results-controls">
+          <label for="sort-select" class="sr-only">Sort titles</label>
+          <select id="sort-select" class="sort-select" aria-label="Sort titles">
+            <option value="curated">Sort: Curated Order</option>
+            <option value="newest">Sort: Newest First</option>
+            <option value="title">Sort: Title A–Z</option>
+          </select>
+
+          <button type="button" id="reset-filters-btn" class="btn-ghost" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            Reset Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Curated Title Card Grid -->
+      <section class="catalog-grid" id="catalog-grid" aria-label="Curated movies and web series"></section>
+    </div>
+  </main>
+
+  <!-- Footer & Collapsible Weekly JSON Update Drawer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bar">
+        <p class="footer-note">
+          Weekend Watch Guide · Watchlist and weekly updates are saved locally in your browser.
+        </p>
+        <button
+          type="button"
+          id="toggle-json-drawer"
+          class="btn-ghost"
+          aria-expanded="false"
+          aria-controls="json-drawer"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          Update Guide (JSON)
+        </button>
+      </div>
+
+      <section class="json-drawer" id="json-drawer" aria-label="Update Weekly Guide JSON">
+        <div class="drawer-header">
+          <div>
+            <h2>Paste Weekly Update (JSON)</h2>
+            <p>Drop in a fresh JSON array every Friday to refresh your catalog without editing this HTML file.</p>
+          </div>
+          <div class="drawer-helpers">
+            <button type="button" id="copy-prompt-btn" class="btn-ghost">Copy Prompt for Friday Picks</button>
+            <button type="button" id="load-current-json-btn" class="btn-ghost">Load Current JSON</button>
+          </div>
+        </div>
+
+        <label for="json-input" class="sr-only">Catalog JSON array</label>
+        <textarea
+          id="json-input"
+          class="json-textarea"
+          placeholder='[
+  {
+    "id": "example-title-2025",
+    "title": "Example Title",
+    "year": 2025,
+    "platform": "Netflix",
+    "subPlatform": "",
+    "language": "English",
+    "format": "Movie",
+    "durationOrEpisodes": "2h 05m",
+    "mood": "Thriller / Suspense",
+    "genres": ["Mystery", "Thriller"],
+    "cast": ["Actor One", "Actor Two"],
+    "intro": "A crisp 2-3 sentence spoiler-free premise.",
+    "whyWatch": "Why this makes a great weekend pick.",
+    "youtubeEmbedId": "",
+    "trailerSearchQuery": "Example Title 2025 official trailer"
+  }
+]'
+          spellcheck="false"
+        ></textarea>
+
+        <div id="drawer-status" class="drawer-status" aria-live="polite"></div>
+
+        <div class="drawer-actions">
+          <div class="drawer-actions-left">
+            <button type="button" id="apply-json-btn" class="btn btn-primary">Load New Weekend Picks</button>
+            <button type="button" id="restore-default-btn" class="btn-ghost">Restore Default Catalog</button>
+          </div>
+          <button type="button" id="close-drawer-btn" class="btn-ghost">Close</button>
+        </div>
+      </section>
+    </div>
+  </footer>
+
+  <!-- Detail & Embedded Trailer Modal -->
+  <div
+    class="modal-backdrop"
+    id="detail-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog" id="modal-dialog">
+      <div class="modal-top">
+        <div>
+          <div class="modal-badges" id="modal-badges"></div>
+          <h2 class="modal-title" id="modal-title"></h2>
+          <p class="modal-subtitle" id="modal-subtitle"></p>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="trailer-stage" id="trailer-stage"></div>
+
+        <div class="trailer-bar">
+          <div class="modal-action-row">
+            <a
+              id="modal-youtube-link"
+              class="btn-youtube"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+              Open Trailer on YouTube
+            </a>
+
+            <button type="button" id="modal-watchlist-btn" class="card-btn card-btn-save" aria-pressed="false"></button>
+
+            <button type="button" id="modal-reroll-btn" class="btn-ghost" style="display:none;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              Pick Another
+            </button>
+          </div>
+          <p class="trailer-note" id="trailer-note">If an embed is restricted or offline, use the YouTube button.</p>
+        </div>
+
+        <div class="modal-copy">
+          <h3>Premise</h3>
+          <p class="modal-synopsis" id="modal-synopsis"></p>
+
+          <div class="why-watch-box">
+            <h3>Why Watch This Weekend</h3>
+            <p id="modal-why-watch"></p>
+          </div>
+
+          <div class="modal-meta-footer">
+            <span id="modal-cast"></span>
+            <div class="card-tags" id="modal-tags" style="margin:0;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Region -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    /* =========================================================================
+       WEEKEND WATCH GUIDE — CURATED CATALOG DATA
+       -------------------------------------------------------------------------
+       To update manually every Friday, replace the array below (or use the
+       "Update Guide (JSON)" drawer in the footer to paste JSON directly in
+       the browser without editing this file).
+
+       Allowed values for best filter matching:
+         platform : "Netflix" | "Amazon Prime" | "IPTV / Other"
+         language : "English" | "Hindi"
+         format   : "Movie" | "Web Series"
+         mood     : "Thriller / Suspense" | "Comedy / Feel-Good"
+                  | "Drama / Biopic" | "Action / Sci-Fi" | "Family Watch"
+    ========================================================================= */
+    const CATALOG = [
+      // ── ENGLISH MOVIES (NEW DEC 2026) ──────────────────────────────────────
+      {
+        id: "ray-gunn-2026",
+        title: "Ray Gunn",
+        year: 2026,
+        platform: "Netflix",
+        subPlatform: "",
+        language: "English",
+        format: "Movie",
+        durationOrEpisodes: "1h 59m · New Dec 18",
+        mood: "Action / Sci-Fi",
+        genres: ["Animated Sci-Fi", "Neo-Noir", "Detective"],
+        cast: ["Sam Rockwell", "Scarlett Johansson", "Tom Waits", "Matt Berry"],
+        keywords: ["new", "december 2026", "brad bird", "mystery", "serious", "retrofuturistic"],
+        intro: "Brad Bird (The Incredibles, The Iron Giant) unveils his long-awaited retro-futuristic detective noir set in Metropia, where humans and aliens uneasily coexist. The city's last human private eye is pulled into a murder conspiracy tied to a glittering pop superstar.",
+        whyWatch: "Just dropped today (Dec 18) with dazzling Art Deco world-building, a killer voice cast, and slick pulpy mystery—Netflix's standout Friday night premiere.",
+        youtubeEmbedId: "VL-xjzQFWsY",
+        trailerSearchQuery: "Ray Gunn 2026 Netflix official trailer"
+      },
+      {
+        id: "bad-day-2026",
+        title: "Bad Day",
+        year: 2026,
+        platform: "Netflix",
+        subPlatform: "",
+        language: "English",
+        format: "Movie",
+        durationOrEpisodes: "1h 46m · New Dec 11",
+        mood: "Comedy / Feel-Good",
+        genres: ["Action Comedy", "Comedy"],
+        cast: ["Cameron Diaz", "Danielle Brooks", "Rhenzy Feliz"],
+        keywords: ["new", "december 2026", "comedy", "funny", "lighthearted", "top 10"],
+        intro: "Cameron Diaz returns in a high-energy comedy where a single simple promise snowballs into the most chaotic day imaginable. One mishap after another spirals out of control as she races to keep everything from falling apart.",
+        whyWatch: "Sitting near the top of Netflix's most-watched list this week—fast, breezy, and full of easy laughs when you want a zero-stress weekend comedy.",
+        youtubeEmbedId: "zHSYXDLH4io",
+        trailerSearchQuery: "Bad Day 2026 Cameron Diaz Netflix official trailer"
+      },
+      {
+        id: "the-man-with-the-bag-2026",
+        title: "The Man with the Bag",
+        year: 2026,
+        platform: "Amazon Prime",
+        subPlatform: "",
+        language: "English",
+        format: "Movie",
+        durationOrEpisodes: "1h 52m · New Dec 2",
+        mood: "Family Watch",
+        genres: ["Holiday Comedy", "Action", "Heist"],
+        cast: ["Arnold Schwarzenegger", "Alan Ritchson", "Awkwafina"],
+        keywords: ["new", "december 2026", "comedy", "christmas", "holiday", "family"],
+        intro: "When Santa's magic bag of presents is stolen right before Christmas, St. Nick (Arnold Schwarzenegger) turns to his naughty list and recruits reformed thief Vance (Alan Ritchson) to pull off a festive heist and get it back.",
+        whyWatch: "A delightfully irreverent holiday buddy comedy—Arnold as Santa paired with Reacher's Alan Ritchson makes for fun, festive family viewing right before Christmas.",
+        youtubeEmbedId: "PEVkJHLq4rQ",
+        trailerSearchQuery: "The Man with the Bag 2026 Prime Video official trailer"
+      },
+      {
+        id: "in-waves-2026",
+        title: "In Waves",
+        year: 2026,
+        platform: "Netflix",
+        subPlatform: "",
+        language: "English",
+        format: "Movie",
+        durationOrEpisodes: "1h 31m · New Dec 11",
+        mood: "Drama / Biopic",
+        genres: ["Serious Drama", "Romance", "Animated Memoir"],
+        cast: ["Will Sharpe", "Stephanie Hsu"],
+        keywords: ["new", "december 2026", "serious", "emotional", "cannes", "surfing", "memoir"],
+        intro: "Adapted from AJ Dungo's acclaimed graphic memoir, this sun-drenched animated drama follows shy Southern California skater AJ as he falls for avid surfer Kristen, only for a devastating diagnosis to change their lives forever.",
+        whyWatch: "A historic Cannes Critics' Week selection that is quiet, visually gorgeous, and deeply moving—keep tissues handy for a thoughtful 91-minute Sunday watch.",
+        youtubeEmbedId: "pzg0OkKku2M",
+        trailerSearchQuery: "In Waves 2026 Netflix official trailer"
+      },
+      {
+        id: "i-love-boosters-2026",
+        title: "I Love Boosters",
+        year: 2026,
+        platform: "IPTV / Other",
+        subPlatform: "Disney+ / Hulu",
+        language: "English",
+        format: "Movie",
+        durationOrEpisodes: "1h 54m · New Dec 18",
+        mood: "Comedy / Feel-Good",
+        genres: ["Crime Comedy", "Satire", "Comedy"],
+        cast: ["Keke Palmer", "Demi Moore", "Naomi Ackie", "Taylour Paige"],
+        keywords: ["new", "december 2026", "comedy", "boots riley", "heist", "offbeat"],
+        intro: "From Sorry to Bother You director Boots Riley, Corvette (Keke Palmer) leads a sharp crew of professional designer shoplifters who declare war on a ruthless fashion mogul (Demi Moore) after she steals one of Corvette's own designs.",
+        whyWatch: "Fresh on streaming Dec 18—bold, unpredictable, and wildly funny satire if you want a sharp comedy that breaks all the usual rules.",
+        youtubeEmbedId: "I1xZegSgN8w",
+        trailerSearchQuery: "I Love Boosters 2026 official trailer"
+      },
+
+      // ── ENGLISH WEB SERIES (NEW NOV–DEC 2026) ──────────────────────────────
+      {
+        id: "frisco-king-2026",
+        title: "Frisco King",
+        year: 2026,
+        platform: "IPTV / Other",
+        subPlatform: "Paramount+",
+        language: "English",
+        format: "Web Series",
+        durationOrEpisodes: "Season 1 · Premiered Dec 18",
+        mood: "Thriller / Suspense",
+        genres: ["Crime Drama", "Serious", "Gangster"],
+        cast: ["Samuel L. Jackson", "Sylvester Stallone"],
+        keywords: ["new", "december 2026", "serious", "taylor sheridan", "tulsa king", "crime"],
+        intro: "Taylor Sheridan expands the Tulsa King universe with Samuel L. Jackson as Russell Lee Washington Jr., a seasoned New Orleans mobster who relocates to quiet Frisco, Texas—and immediately builds an ambitious new criminal empire.",
+        whyWatch: "Brand-new series premiere today (Dec 18); Samuel L. Jackson commands every scene with sharp swagger in a slick, serious crime drama.",
+        youtubeEmbedId: "wAFHBHXUzWE",
+        trailerSearchQuery: "Frisco King 2026 Paramount+ official trailer"
+      },
+      {
+        id: "unaccustomed-earth-2026",
+        title: "Unaccustomed Earth",
+        year: 2026,
+        platform: "Netflix",
+        subPlatform: "",
+        language: "English",
+        format: "Web Series",
+        durationOrEpisodes: "Limited Series · 8 Episodes · New Dec 17",
+        mood: "Drama / Biopic",
+        genres: ["Serious Drama", "Family", "Romance"],
+        cast: ["Freida Pinto", "Siddharth", "Indraneil Sengupta"],
+        keywords: ["new", "december 2026", "serious", "jhumpa lahiri", "indian-american", "prestige"],
+        intro: "Inspired by Jhumpa Lahiri's celebrated short-story collection, this interconnected eight-part drama explores love, secrets, migration, and generational expectations inside a close-knit Indian-American community.",
+        whyWatch: "Just released Dec 17—richly acted, intimate, and emotionally layered prestige television that bridges English and South Asian storytelling beautifully.",
+        youtubeEmbedId: "2UUB54kGsKM",
+        trailerSearchQuery: "Unaccustomed Earth 2026 Netflix official trailer"
+      },
+      {
+        id: "blade-runner-2099-2026",
+        title: "Blade Runner 2099",
+        year: 2026,
+        platform: "Amazon Prime",
+        subPlatform: "",
+        language: "English",
+        format: "Web Series",
+        durationOrEpisodes: "Limited Series · New Late Nov",
+        mood: "Action / Sci-Fi",
+        genres: ["Sci-Fi", "Serious", "Cyberpunk Thriller"],
+        cast: ["Michelle Yeoh", "Hunter Schafer", "Dimitri Abold"],
+        keywords: ["new", "december 2026", "serious", "sci-fi", "cyberpunk", "dystopian"],
+        intro: "Set fifty years after Blade Runner 2049 in a rain-soaked future Los Angeles, an aging replicant nearing the end of her life forms an uneasy alliance with a fugitive on the run as a conspiracy threatens the city's fragile order.",
+        whyWatch: "One of Prime Video's biggest prestige events of late 2026—sumptuous neo-noir visuals and high-stakes sci-fi made for an immersive weekend binge.",
+        youtubeEmbedId: "1d4x_eSdqNc",
+        trailerSearchQuery: "Blade Runner 2099 Prime Video official trailer"
+      },
+      {
+        id: "the-devils-hour-s3-2026",
+        title: "The Devil's Hour (Season 3)",
+        year: 2026,
+        platform: "Amazon Prime",
+        subPlatform: "",
+        language: "English",
+        format: "Web Series",
+        durationOrEpisodes: "Final Season · 5 Episodes · New Dec 4",
+        mood: "Thriller / Suspense",
+        genres: ["Psychological Thriller", "Serious", "Mystery"],
+        cast: ["Peter Capaldi", "Jessica Raine", "Nikesh Patel"],
+        keywords: ["new", "december 2026", "serious", "mind-bending", "british", "twist"],
+        intro: "The acclaimed British thriller reaches its chilling final chapter as Lucy and Gideon confront the repeating time loops binding their fates—forcing one decisive choice to break the cycle forever.",
+        whyWatch: "Just five taut, mind-bending episodes—one of the smartest serious thrillers on Prime Video, now complete from start to finish.",
+        youtubeEmbedId: "tJf0IeilLqc",
+        trailerSearchQuery: "The Devils Hour Season 3 Prime Video official trailer"
+      },
+      {
+        id: "bad-monkey-s2-2026",
+        title: "Bad Monkey (Season 2)",
+        year: 2026,
+        platform: "IPTV / Other",
+        subPlatform: "Apple TV+",
+        language: "English",
+        format: "Web Series",
+        durationOrEpisodes: "Season 2 · New Dec 2",
+        mood: "Comedy / Feel-Good",
+        genres: ["Crime Comedy", "Mystery", "Comedy"],
+        cast: ["Vince Vaughn", "Natalie Martinez", "John Malkovich"],
+        keywords: ["new", "december 2026", "comedy", "funny", "florida", "bill lawrence"],
+        intro: "Fast-talking former Miami detective Andrew Yancy (Vince Vaughn) gets dragged right back into South Florida's sun-drenched criminal underworld when another bizarre murder investigation lands in his lap.",
+        whyWatch: "From Ted Lasso co-creator Bill Lawrence—sun-soaked, witty, and hilariously offbeat mystery comedy to escape December winter weather.",
+        youtubeEmbedId: "9ZiePpwIlAE",
+        trailerSearchQuery: "Bad Monkey Season 2 Apple TV official trailer"
+      },
+
+      // ── HINDI MOVIES (NEW DEC 2026) ────────────────────────────────────────
+      {
+        id: "udta-teer-2026",
+        title: "Udta Teer",
+        year: 2026,
+        platform: "Netflix",
+        subPlatform: "",
+        language: "Hindi",
+        format: "Movie",
+        durationOrEpisodes: "2h 15m · New Dec 18",
+        mood: "Comedy / Feel-Good",
+        genres: ["Spy Comedy", "Comedy", "Family Entertainer"],
+        cast: ["Ayushmann Khurrana", "Sara Ali Khan"],
+        keywords: ["new", "december 2026", "comedy", "funny", "spy", "bollywood"],
+        intro: "An undercover Pakistani agent's covert mission goes hilariously sideways after an accident wipes his memory—convincing him that he is actually a loyal Indian intelligence officer determined to foil his own side's plot.",
+        whyWatch: "Freshly dropped on Netflix today (Dec 18)—Ayushmann Khurrana and Sara Ali Khan deliver high-energy situational comedy built for an easy weekend laugh.",
+        youtubeEmbedId: "hN_ZUElLH44",
+        trailerSearchQuery: "Udta Teer 2026 Ayushmann Khurrana official trailer"
+      },
+      {
+        id: "chor-nikal-ke-bhaga-2-2026",
+        title: "Chor Nikal Ke Bhaga 2",
+        year: 2026,
+        platform: "Netflix",
+        subPlatform: "",
+        language: "Hindi",
+        format: "Movie",
+        durationOrEpisodes: "2h 04m · New Dec 17",
+        mood: "Thriller / Suspense",
+        genres: ["Heist Thriller", "Crime", "Serious"],
+        cast: ["Yami Gautam Dhar", "Sunny Kaushal", "Sharad Kelkar", "Shreyaa Chaudhry"],
+        keywords: ["new", "december 2026", "serious", "heist", "cruise ship", "twists"],
+        intro: "Moving the action from 30,000 feet to the open sea, Neha is blackmailed by enemies from her past into pulling off a daring royal-crown robbery aboard a luxury cruise ship where no alliance can be trusted.",
+        whyWatch: "Just premiered Dec 17—slick double-crosses, glossy set-pieces, and twisty heist energy make it a super watchable Friday or Saturday night thriller.",
+        youtubeEmbedId: "GdQmEBFxuJg",
+        trailerSearchQuery: "Chor Nikal Ke Bhaga 2 Netflix official trailer"
+      },
+      {
+        id: "prahaar-ujjwal-nikam-2026",
+        title: "Prahaar: The Untold Story of Ujjwal Nikam",
+        year: 2026,
+        platform: "Netflix",
+        subPlatform: "",
+        language: "Hindi",
+        format: "Movie",
+        durationOrEpisodes: "2h 18m · New Dec 11",
+        mood: "Drama / Biopic",
+        genres: ["Serious Biopic", "Courtroom Drama", "Thriller"],
+        cast: ["Rajkummar Rao", "Wamiqa Gabbi", "Jaideep Ahlawat", "Sikander Kher"],
+        keywords: ["new", "december 2026", "serious", "courtroom", "true story", "legal"],
+        intro: "Chronicling the high-stakes career of famed Indian public prosecutor Ujjwal Nikam, this gripping courtroom drama follows his relentless pursuit of evidence and justice across some of the nation's most explosive criminal trials.",
+        whyWatch: "Rajkummar Rao and Jaideep Ahlawat trading courtroom fireworks make this one of the strongest serious Hindi dramas streaming right now.",
+        youtubeEmbedId: "GPL2zRbQ_qw",
+        trailerSearchQuery: "Prahaar The Untold Story of Ujjwal Nikam Netflix official trailer"
+      },
+      {
+        id: "ramayana-part-one-2026",
+        title: "Ramayana: Part One (Extended Edition)",
+        year: 2026,
+        platform: "IPTV / Other",
+        subPlatform: "JioHotstar Rental",
+        language: "Hindi",
+        format: "Movie",
+        durationOrEpisodes: "Extended Cut · New Dec 17",
+        mood: "Family Watch",
+        genres: ["Mythological Epic", "Action", "Drama"],
+        cast: ["Ranbir Kapoor", "Sai Pallavi", "Yash", "Sunny Deol"],
+        keywords: ["new", "december 2026", "epic", "family", "blockbuster", "hans zimmer", "ar rahman"],
+        intro: "Following its massive theatrical run, Nitesh Tiwari's sweeping adaptation of the Indian epic arrives digitally in an extended edition with previously unseen scenes, backed by a soaring Hans Zimmer and A.R. Rahman score.",
+        whyWatch: "2026's biggest Indian theatrical event (IMDb 8.4) is finally home for the weekend—turn up the volume for a grand family movie night.",
+        youtubeEmbedId: "1zip1rNaNYs",
+        trailerSearchQuery: "Ramayana Part One 2026 Ranbir Kapoor official trailer"
+      },
+      {
+        id: "dalimb-2026",
+        title: "Dalimb",
+        year: 2026,
+        platform: "IPTV / Other",
+        subPlatform: "ZEE5",
+        language: "Hindi",
+        format: "Movie",
+        durationOrEpisodes: "1h 58m · New Dec 4",
+        mood: "Thriller / Suspense",
+        genres: ["Psychological Thriller", "Serious", "Mystery"],
+        cast: ["Jitendra Kumar", "Priya Bapat"],
+        keywords: ["new", "december 2026", "serious", "mystery", "dark", "suspense"],
+        intro: "Stepping far away from his beloved comedy persona, Jitendra Kumar stars as folk artist Suraaj whose world unravels when his young son vanishes at the exact moment a suspected killer escapes custody nearby.",
+        whyWatch: "A tense, atmospheric serious mystery featuring an impressive dramatic transformation from Panchayat's Jitendra Kumar.",
+        youtubeEmbedId: "hrJ6pXLE4Ro",
+        trailerSearchQuery: "Dalimb 2026 ZEE5 official trailer"
+      },
+
+      // ── HINDI WEB SERIES (NEW DEC 2026) ────────────────────────────────────
+      {
+        id: "panchayat-s5-2026",
+        title: "Panchayat (Season 5)",
+        year: 2026,
+        platform: "Amazon Prime",
+        subPlatform: "",
+        language: "Hindi",
+        format: "Web Series",
+        durationOrEpisodes: "Season 5 · New Dec 3",
+        mood: "Comedy / Feel-Good",
+        genres: ["Comedy-Drama", "Slice of Life", "Comedy"],
+        cast: ["Jitendra Kumar", "Neena Gupta", "Raghubir Yadav", "Faisal Malik"],
+        keywords: ["new", "december 2026", "comedy", "feel-good", "village", "tvf", "family"],
+        intro: "Phulera enters a chaotic new era after Manju Devi's election upset puts Kranti Devi in charge—leaving Sachiv Ji caught between fresh village politics, loyal friends, and his own uncertain future.",
+        whyWatch: "India's most comforting comedy-drama is back with sharp rural humor, warmth, and zero filler—easy to binge with the whole family.",
+        youtubeEmbedId: "36a-E7A35F8",
+        trailerSearchQuery: "Panchayat Season 5 Prime Video official trailer"
+      },
+      {
+        id: "call-me-bae-s2-2026",
+        title: "Call Me Bae (Season 2)",
+        year: 2026,
+        platform: "Amazon Prime",
+        subPlatform: "",
+        language: "Hindi",
+        format: "Web Series",
+        durationOrEpisodes: "Season 2 · 8 Episodes · New Dec 17",
+        mood: "Comedy / Feel-Good",
+        genres: ["Comedy", "Drama", "Romance"],
+        cast: ["Ananya Panday", "Shruti Haasan", "Vir Das", "Gurfateh Pirzada"],
+        keywords: ["new", "december 2026", "comedy", "lighthearted", "newsroom", "mumbai"],
+        intro: "Fresh off launching her own show, Bella 'Bae' Chowdhary tries to scale Mumbai's cutthroat media world while juggling new rivals, career ambition, and messy romance—with Shruti Haasan joining the fun.",
+        whyWatch: "Just landed Dec 17—glossy, witty, and breezy 40-minute episodes made for a fun, unpretentious weekend binge.",
+        youtubeEmbedId: "7NvpvLDMDss",
+        trailerSearchQuery: "Call Me Bae Season 2 Prime Video official trailer"
+      },
+      {
+        id: "o-saathi-re-2026",
+        title: "O Saathi Re",
+        year: 2026,
+        platform: "Netflix",
+        subPlatform: "",
+        language: "Hindi",
+        format: "Web Series",
+        durationOrEpisodes: "Season 1 · New Dec 4",
+        mood: "Drama / Biopic",
+        genres: ["Serious Romance", "Drama"],
+        cast: ["Aditi Rao Hydari", "Avinash Tiwary", "Arjun Rampal"],
+        keywords: ["new", "december 2026", "serious", "imtiaz ali", "emotional", "relationships"],
+        intro: "Created by Imtiaz Ali, this soulful, emotionally charged drama follows modern love, longing, and the difficult personal choices that bind and test three complex people.",
+        whyWatch: "If you want a mature, serious Hindi series with soulful music and powerhouse performances by Aditi Rao Hydari and Avinash Tiwary, this is the standout.",
+        youtubeEmbedId: "ONcwarkfq90",
+        trailerSearchQuery: "O Saathi Re 2026 Netflix official trailer"
+      },
+      {
+        id: "rangbaaz-s4-2026",
+        title: "Rangbaaz: Khauf Ka Khel (Season 4)",
+        year: 2026,
+        platform: "IPTV / Other",
+        subPlatform: "ZEE5",
+        language: "Hindi",
+        format: "Web Series",
+        durationOrEpisodes: "Season 4 · New Dec 18",
+        mood: "Thriller / Suspense",
+        genres: ["Crime Drama", "Serious", "Action Thriller"],
+        cast: ["Mohit Raina", "Vijay Raaz", "Arunoday Singh", "Pawan Malhotra"],
+        keywords: ["new", "december 2026", "serious", "gangster", "crime", "1980s"],
+        intro: "Set in 1980s–90s Allahabad, ZEE5's gritty crime franchise returns with the rise of Jitendra Shahi—a young athlete whose shattered dreams pull him into the ruthless railway-scrap underworld alongside feared don Baba Huzur.",
+        whyWatch: "Dropped today (Dec 18)—a raw, hard-hitting Hindi gangster drama anchored by Mohit Raina and a menacing Vijay Raaz.",
+        youtubeEmbedId: "yqVShYU78WE",
+        trailerSearchQuery: "Rangbaaz Khauf Ka Khel Season 4 ZEE5 official trailer"
+      },
+      {
+        id: "love-scam-aur-dhokha-2026",
+        title: "Love, Scam Aur Dhokha: The Sukesh Chandrashekhar Story",
+        year: 2026,
+        platform: "Netflix",
+        subPlatform: "",
+        language: "Hindi",
+        format: "Web Series",
+        durationOrEpisodes: "Docuseries · New Dec 18",
+        mood: "Drama / Biopic",
+        genres: ["True Crime", "Documentary", "Serious"],
+        cast: ["Investigative Journalists", "Law Enforcement"],
+        keywords: ["new", "december 2026", "serious", "true crime", "conman", "scam", "documentary"],
+        intro: "Unpacking one of India's wildest real-life con games, this new Netflix docuseries traces how Sukesh Chandrashekhar allegedly ran multi-crore extortion and impersonation rackets—even from inside prison walls.",
+        whyWatch: "Freshly released today (Dec 18) and already sparking huge conversation—a jaw-dropping real-life crime binge.",
+        youtubeEmbedId: "Dk8wAwLcRCw",
+        trailerSearchQuery: "Love Scam Aur Dhokha Sukesh Chandrashekhar Netflix official trailer"
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE & STORAGE
+    ========================================================================= */
+    const STORAGE_KEYS = {
+      watchlist: "wwg_watchlist_v1",
+      customCatalog: "wwg_custom_catalog_v1"
+    };
+
+    const state = {
+      catalog: [],
+      isCustomCatalog: false,
+      watchlist: new Set(),
+      search: "",
+      platforms: new Set(), // empty = "All"
+      language: "All",
+      format: "All",
+      mood: "All Moods",
+      sort: "curated",
+      watchlistOnly: false,
+      activeModalItem: null,
+      modalIsSurprise: false,
+      lastSurpriseId: null,
+      previousFocusEl: null
+    };
+
+    /* =========================================================================
+       DOM REFERENCES
+    ========================================================================= */
+    const els = {
+      searchWrap: document.getElementById("search-wrap"),
+      searchInput: document.getElementById("search-input"),
+      searchClear: document.getElementById("search-clear"),
+      watchlistToggle: document.getElementById("watchlist-toggle"),
+      watchlistCount: document.getElementById("watchlist-count"),
+      surpriseBtn: document.getElementById("surprise-btn"),
+      filterSection: document.getElementById("filter-section"),
+      mobileFilterToggle: document.getElementById("mobile-filter-toggle"),
+      mobileActiveCount: document.getElementById("mobile-active-count"),
+      mobileFilterSummary: document.getElementById("mobile-filter-summary"),
+      platformPills: document.getElementById("platform-pills"),
+      languagePills: document.getElementById("language-pills"),
+      formatPills: document.getElementById("format-pills"),
+      moodPills: document.getElementById("mood-pills"),
+      resultsCounter: document.getElementById("results-counter"),
+      watchlistModeChip: document.getElementById("watchlist-mode-chip"),
+      customCatalogChip: document.getElementById("custom-catalog-chip"),
+      sortSelect: document.getElementById("sort-select"),
+      resetFiltersBtn: document.getElementById("reset-filters-btn"),
+      catalogGrid: document.getElementById("catalog-grid"),
+
+      // Modal
+      modalBackdrop: document.getElementById("detail-modal"),
+      modalDialog: document.getElementById("modal-dialog"),
+      modalCloseBtn: document.getElementById("modal-close-btn"),
+      modalBadges: document.getElementById("modal-badges"),
+      modalTitle: document.getElementById("modal-title"),
+      modalSubtitle: document.getElementById("modal-subtitle"),
+      trailerStage: document.getElementById("trailer-stage"),
+      modalYoutubeLink: document.getElementById("modal-youtube-link"),
+      modalWatchlistBtn: document.getElementById("modal-watchlist-btn"),
+      modalRerollBtn: document.getElementById("modal-reroll-btn"),
+      trailerNote: document.getElementById("trailer-note"),
+      modalSynopsis: document.getElementById("modal-synopsis"),
+      modalWhyWatch: document.getElementById("modal-why-watch"),
+      modalCast: document.getElementById("modal-cast"),
+      modalTags: document.getElementById("modal-tags"),
+
+      // Weekly JSON Drawer
+      toggleJsonDrawer: document.getElementById("toggle-json-drawer"),
+      jsonDrawer: document.getElementById("json-drawer"),
+      copyPromptBtn: document.getElementById("copy-prompt-btn"),
+      loadCurrentJsonBtn: document.getElementById("load-current-json-btn"),
+      jsonInput: document.getElementById("json-input"),
+      drawerStatus: document.getElementById("drawer-status"),
+      applyJsonBtn: document.getElementById("apply-json-btn"),
+      restoreDefaultBtn: document.getElementById("restore-default-btn"),
+      closeDrawerBtn: document.getElementById("close-drawer-btn"),
+
+      toastRegion: document.getElementById("toast-region")
+    };
+
+    /* =========================================================================
+       UTILITIES
+    ========================================================================= */
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizePlatform(value) {
+      const raw = String(value || "").trim().toLowerCase();
+      if (raw.includes("netflix")) return "Netflix";
+      if (raw.includes("prime") || raw.includes("amazon")) return "Amazon Prime";
+      return "IPTV / Other";
+    }
+
+    function normalizeCatalogEntry(entry, index) {
+      if (!entry || typeof entry !== "object" || !entry.title) return null;
+      const title = String(entry.title).trim();
+      const year = Number.isFinite(Number(entry.year)) ? Number(entry.year) : new Date().getFullYear();
+      const platform = normalizePlatform(entry.platform);
+      const rawPlat = String(entry.platform || "").trim();
+      let subPlatform = entry.subPlatform ? String(entry.subPlatform).trim() : "";
+      if (!subPlatform && platform === "IPTV / Other" && rawPlat && rawPlat.toLowerCase() !== "iptv / other" && rawPlat.toLowerCase() !== "iptv") {
+        subPlatform = rawPlat;
+      }
+
+      const id = entry.id
+        ? String(entry.id).trim()
+        : `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${year}-${index}`;
+
+      const genres = Array.isArray(entry.genres)
+        ? entry.genres.map(g => String(g).trim()).filter(Boolean)
+        : (typeof entry.genres === "string" ? entry.genres.split(",").map(g => g.trim()).filter(Boolean) : []);
+
+      const cast = Array.isArray(entry.cast)
+        ? entry.cast.map(c => String(c).trim()).filter(Boolean)
+        : (typeof entry.cast === "string" ? entry.cast.split(",").map(c => c.trim()).filter(Boolean) : []);
+
+      const keywords = Array.isArray(entry.keywords)
+        ? entry.keywords.map(k => String(k).trim()).filter(Boolean)
+        : [];
+
+      const rawEmbed = String(entry.youtubeEmbedId || "").trim();
+      const youtubeEmbedId = /^[a-zA-Z0-9_-]{11}$/.test(rawEmbed) ? rawEmbed : "";
+
+      return {
+        id,
+        title,
+        year,
+        platform,
+        subPlatform,
+        language: String(entry.language || "English").trim(),
+        format: String(entry.format || "Movie").trim(),
+        durationOrEpisodes: String(entry.durationOrEpisodes || "Feature").trim(),
+        mood: String(entry.mood || "Drama / Biopic").trim(),
+        genres,
+        cast,
+        keywords,
+        intro: String(entry.intro || "No synopsis provided.").trim(),
+        whyWatch: String(entry.whyWatch || "A great pick for your weekend queue.").trim(),
+        youtubeEmbedId,
+        trailerSearchQuery: String(entry.trailerSearchQuery || `${title} ${year} official trailer`).trim()
+      };
+    }
+
+    function getPlatformStyle(platform) {
+      if (platform === "Netflix") return { cls: "platform-netflix", dot: "dot-netflix" };
+      if (platform === "Amazon Prime") return { cls: "platform-prime", dot: "dot-prime" };
+      return { cls: "platform-iptv", dot: "dot-iptv" };
+    }
+
+    function getPlatformLabel(item) {
+      if (item.platform === "IPTV / Other" && item.subPlatform) {
+        return `IPTV · ${item.subPlatform}`;
+      }
+      return item.platform;
+    }
+
+    function getYoutubeSearchUrl(item) {
+      const q = item.trailerSearchQuery || `${item.title} ${item.year} official trailer`;
+      return `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+    }
+
+    function bookmarkIcon(saved) {
+      return saved
+        ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>`
+        : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>`;
+    }
+
+    function playIcon() {
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>`;
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      els.toastRegion.innerHTML = "";
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = message;
+      els.toastRegion.appendChild(toast);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.remove();
+      }, 3000);
+    }
+
+    /* =========================================================================
+       PERSISTENCE (localStorage)
+    ========================================================================= */
+    function loadSavedState() {
+      try {
+        const savedWatchlist = JSON.parse(localStorage.getItem(STORAGE_KEYS.watchlist) || "[]");
+        if (Array.isArray(savedWatchlist)) {
+          state.watchlist = new Set(savedWatchlist.map(String));
+        }
+      } catch (_) {
+        state.watchlist = new Set();
+      }
+
+      try {
+        const customRaw = localStorage.getItem(STORAGE_KEYS.customCatalog);
+        if (customRaw) {
+          const parsed = JSON.parse(customRaw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            const normalized = parsed.map(normalizeCatalogEntry).filter(Boolean);
+            if (normalized.length > 0) {
+              state.catalog = normalized;
+              state.isCustomCatalog = true;
+              return;
+            }
+          }
+        }
+      } catch (_) {
+        // Fall back to default catalog safely
+      }
+
+      state.catalog = CATALOG.map(normalizeCatalogEntry).filter(Boolean);
+      state.isCustomCatalog = false;
+    }
+
+    function saveWatchlist() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.watchlist, JSON.stringify([...state.watchlist]));
+      } catch (_) {
+        // Ignore storage quota / privacy mode errors
+      }
+    }
+
+    /* =========================================================================
+       FILTERING & SORTING
+    ========================================================================= */
+    function getFilteredItems() {
+      const q = state.search.trim().toLowerCase();
+
+      const filtered = state.catalog.filter((item) => {
+        if (state.watchlistOnly && !state.watchlist.has(item.id)) return false;
+
+        if (state.platforms.size > 0 && !state.platforms.has(item.platform)) return false;
+
+        if (state.language !== "All" && item.language.toLowerCase() !== state.language.toLowerCase()) {
+          return false;
+        }
+
+        if (state.format !== "All" && item.format.toLowerCase() !== state.format.toLowerCase()) {
+          return false;
+        }
+
+        if (state.mood !== "All Moods" && item.mood.toLowerCase() !== state.mood.toLowerCase()) {
+          return false;
+        }
+
+        if (q) {
+          const haystack = [
+            item.title,
+            item.year,
+            item.platform,
+            item.subPlatform,
+            item.language,
+            item.format,
+            item.mood,
+            item.genres.join(" "),
+            item.cast.join(" "),
+            item.keywords.join(" "),
+            item.intro,
+            item.whyWatch
+          ].join(" ").toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+
+        return true;
+      });
+
+      if (state.sort === "newest") {
+        return [...filtered].sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
+      }
+      if (state.sort === "title") {
+        return [...filtered].sort((a, b) => a.title.localeCompare(b.title));
+      }
+      return filtered;
+    }
+
+    function countActiveFilters() {
+      let count = 0;
+      if (state.platforms.size > 0) count += state.platforms.size;
+      if (state.language !== "All") count += 1;
+      if (state.format !== "All") count += 1;
+      if (state.mood !== "All Moods") count += 1;
+      return count;
+    }
+
+    function hasAnyActiveControl() {
+      return (
+        countActiveFilters() > 0 ||
+        state.search.trim().length > 0 ||
+        state.watchlistOnly ||
+        state.sort !== "curated"
+      );
+    }
+
+    /* =========================================================================
+       RENDERING
+    ========================================================================= */
+    function renderFilterStates() {
+      // Platform multi-select pills
+      els.platformPills.querySelectorAll(".pill").forEach((pill) => {
+        const val = pill.dataset.platform;
+        const active = val === "All" ? state.platforms.size === 0 : state.platforms.has(val);
+        pill.setAttribute("aria-pressed", String(active));
+      });
+
+      // Language pills
+      els.languagePills.querySelectorAll(".pill").forEach((pill) => {
+        pill.setAttribute("aria-pressed", String(pill.dataset.language === state.language));
+      });
+
+      // Format pills
+      els.formatPills.querySelectorAll(".pill").forEach((pill) => {
+        pill.setAttribute("aria-pressed", String(pill.dataset.format === state.format));
+      });
+
+      // Mood pills
+      els.moodPills.querySelectorAll(".pill").forEach((pill) => {
+        pill.setAttribute("aria-pressed", String(pill.dataset.mood === state.mood));
+      });
+
+      // Header watchlist toggle & badge (count valid items in current catalog)
+      const validSavedCount = state.catalog.filter(item => state.watchlist.has(item.id)).length;
+      els.watchlistCount.textContent = String(validSavedCount);
+      els.watchlistToggle.setAttribute("aria-pressed", String(state.watchlistOnly));
+      els.watchlistModeChip.style.display = state.watchlistOnly ? "inline-flex" : "none";
+      els.customCatalogChip.style.display = state.isCustomCatalog ? "inline-flex" : "none";
+
+      // Reset button
+      const anyActive = hasAnyActiveControl();
+      els.resetFiltersBtn.disabled = !anyActive;
+      els.resetFiltersBtn.classList.toggle("btn-reset-active", anyActive);
+
+      // Mobile filter bar summary
+      const filterCount = countActiveFilters();
+      els.mobileActiveCount.textContent = String(filterCount);
+      els.mobileActiveCount.style.display = filterCount > 0 ? "inline-flex" : "none";
+
+      const summaryParts = [];
+      summaryParts.push(state.platforms.size > 0 ? [...state.platforms].join(", ") : "All platforms");
+      if (state.language !== "All") summaryParts.push(state.language);
+      if (state.format !== "All") summaryParts.push(state.format);
+      if (state.mood !== "All Moods") summaryParts.push(state.mood);
+      els.mobileFilterSummary.textContent = summaryParts.join(" · ");
+    }
+
+    function renderGrid() {
+      const items = getFilteredItems();
+      const total = state.catalog.length;
+
+      // Update live result counter
+      const titleWord = total === 1 ? "title" : "titles";
+      els.resultsCounter.innerHTML = `Showing <strong>${items.length}</strong> of <strong>${total}</strong> ${titleWord}`;
+
+      if (items.length === 0) {
+        const isEmptyWatchlist = state.watchlistOnly && state.catalog.every(i => !state.watchlist.has(i.id));
+        els.catalogGrid.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"></rect>
+                <path d="M9 10h6M9 14h4"></path>
+              </svg>
+            </div>
+            <h2>${isEmptyWatchlist ? "Your Watchlist is empty" : "No titles match these filters"}</h2>
+            <p>${
+              isEmptyWatchlist
+                ? "Click the Save button on any movie or series card to queue up your weekend picks."
+                : "Try broadening your platform, mood, or search terms to uncover more weekend picks."
+            }</p>
+            <button type="button" class="btn btn-primary" id="empty-reset-btn">
+              ${isEmptyWatchlist ? "Browse All Titles" : "Reset All Filters"}
+            </button>
+          </div>
+        `;
+        const emptyBtn = document.getElementById("empty-reset-btn");
+        if (emptyBtn) {
+          emptyBtn.addEventListener("click", resetAllFilters);
+        }
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+
+      items.forEach((item) => {
+        const saved = state.watchlist.has(item.id);
+        const plat = getPlatformStyle(item.platform);
+        const genresHtml = item.genres
+          .slice(0, 3)
+          .map(g => `<span class="genre-tag">${escapeHtml(g)}</span>`)
+          .join("");
+        const castLine = item.cast.length > 0
+          ? `<p class="card-cast"><strong>Cast:</strong> ${escapeHtml(item.cast.join(", "))}</p>`
+          : "";
+
+        const article = document.createElement("article");
+        article.className = "title-card";
+        article.dataset.id = item.id;
+        article.innerHTML = `
+          <div class="card-top">
+            <span class="platform-badge ${plat.cls}">
+              <span class="platform-dot ${plat.dot}" aria-hidden="true"></span>
+              ${escapeHtml(getPlatformLabel(item))}
+            </span>
+            <span class="lang-pill">${escapeHtml(item.language)}</span>
+          </div>
+
+          <div class="card-header">
+            <div class="card-title-row">
+              <h3 class="card-title">
+                <button type="button" class="card-title-btn" data-action="open-modal">${escapeHtml(item.title)}</button>
+              </h3>
+              <span class="card-year">${escapeHtml(item.year)}</span>
+            </div>
+            <div class="card-specs">
+              <span>${escapeHtml(item.format)}</span>
+              <span class="spec-sep" aria-hidden="true">•</span>
+              <span>${escapeHtml(item.durationOrEpisodes)}</span>
+            </div>
+          </div>
+
+          <div class="card-tags">
+            <span class="mood-tag">${escapeHtml(item.mood)}</span>
+            ${genresHtml}
+          </div>
+
+          <p class="card-intro">${escapeHtml(item.intro)}</p>
+          ${castLine}
+
+          <div class="card-actions">
+            <button type="button" class="card-btn card-btn-trailer" data-action="open-modal">
+              ${playIcon()}
+              <span>Watch Trailer</span>
+            </button>
+            <button
+              type="button"
+              class="card-btn card-btn-save"
+              data-action="toggle-save"
+              aria-pressed="${saved}"
+              aria-label="${saved ? `Remove ${escapeHtml(item.title)} from watchlist` : `Add ${escapeHtml(item.title)} to watchlist`}"
+            >
+              ${bookmarkIcon(saved)}
+              <span>${saved ? "Saved" : "Watchlist"}</span>
+            </button>
+          </div>
+        `;
+
+        fragment.appendChild(article);
+      });
+
+      els.catalogGrid.innerHTML = "";
+      els.catalogGrid.appendChild(fragment);
+    }
+
+    function renderAll() {
+      renderFilterStates();
+      renderGrid();
+      if (state.activeModalItem) {
+        syncModalWatchlistButton(state.activeModalItem);
+      }
+    }
+
+    /* =========================================================================
+       WATCHLIST ACTIONS
+    ========================================================================= */
+    function toggleWatchlist(id) {
+      const item = state.catalog.find(entry => entry.id === id);
+      if (!item) return;
+
+      if (state.watchlist.has(id)) {
+        state.watchlist.delete(id);
+        showToast(`Removed "${item.title}" from Watchlist`);
+      } else {
+        state.watchlist.add(id);
+        showToast(`Saved "${item.title}" to Watchlist`);
+      }
+      saveWatchlist();
+      renderAll();
+    }
+
+    function resetAllFilters() {
+      state.search = "";
+      els.searchInput.value = "";
+      els.searchWrap.classList.remove("has-value");
+      state.platforms.clear();
+      state.language = "All";
+      state.format = "All";
+      state.mood = "All Moods";
+      state.sort = "curated";
+      els.sortSelect.value = "curated";
+      state.watchlistOnly = false;
+      renderAll();
+    }
+
+    /* =========================================================================
+       TRAILER & DETAIL MODAL
+    ========================================================================= */
+    function syncModalWatchlistButton(item) {
+      const saved = state.watchlist.has(item.id);
+      els.modalWatchlistBtn.setAttribute("aria-pressed", String(saved));
+      els.modalWatchlistBtn.innerHTML = `${bookmarkIcon(saved)}<span>${saved ? "Saved in Watchlist" : "Add to Watchlist"}</span>`;
+    }
+
+    function buildTrailerStage(item) {
+      els.trailerStage.innerHTML = "";
+
+      if (item.youtubeEmbedId) {
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.youtubeEmbedId)}?rel=0&modestbranding=1`;
+        iframe.title = `${item.title} (${item.year}) Official Trailer`;
+        iframe.loading = "lazy";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allowFullscreen = true;
+        els.trailerStage.appendChild(iframe);
+
+        if (window.location.protocol === "file:") {
+          els.trailerNote.textContent = "Opened locally via file:// — if YouTube blocks the embed, click Open Trailer on YouTube.";
+        } else {
+          els.trailerNote.textContent = "Embed unavailable or offline? Use Open Trailer on YouTube.";
+        }
+      } else {
+        const fallback = document.createElement("div");
+        fallback.className = "trailer-empty";
+        fallback.innerHTML = `
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"></rect>
+            <polygon points="10,9 15.5,12 10,15" fill="currentColor" stroke="none"></polygon>
+          </svg>
+          <p style="margin:0; max-width:360px;">No embedded trailer ID was included for this entry. Launch the official trailer search directly on YouTube.</p>
+          <a class="btn btn-primary" href="${escapeHtml(getYoutubeSearchUrl(item))}" target="_blank" rel="noopener noreferrer">
+            Watch on YouTube
+          </a>
+        `;
+        els.trailerStage.appendChild(fallback);
+        els.trailerNote.textContent = "You can add a 11-character youtubeEmbedId in your weekly JSON for inline playback.";
+      }
+    }
+
+    function openModal(item, { isSurprise = false } = {}) {
+      if (!item) return;
+
+      if (!state.activeModalItem) {
+        state.previousFocusEl = document.activeElement;
+      }
+
+      state.activeModalItem = item;
+      state.modalIsSurprise = isSurprise;
+
+      const plat = getPlatformStyle(item.platform);
+      els.modalBadges.innerHTML = `
+        ${isSurprise ? `<span class="surprise-pill">Weekend Surprise Pick</span>` : ""}
+        <span class="platform-badge ${plat.cls}">
+          <span class="platform-dot ${plat.dot}" aria-hidden="true"></span>
+          ${escapeHtml(getPlatformLabel(item))}
+        </span>
+        <span class="lang-pill">${escapeHtml(item.language)}</span>
+      `;
+
+      els.modalTitle.textContent = item.title;
+      els.modalSubtitle.innerHTML = `
+        <span>${escapeHtml(item.year)}</span>
+        <span class="spec-sep" aria-hidden="true">•</span>
+        <span>${escapeHtml(item.format)}</span>
+        <span class="spec-sep" aria-hidden="true">•</span>
+        <span>${escapeHtml(item.durationOrEpisodes)}</span>
+      `;
+
+      buildTrailerStage(item);
+
+      els.modalYoutubeLink.href = getYoutubeSearchUrl(item);
+      syncModalWatchlistButton(item);
+      els.modalRerollBtn.style.display = isSurprise && getFilteredItems().length > 1 ? "inline-flex" : "none";
+
+      els.modalSynopsis.textContent = item.intro;
+      els.modalWhyWatch.textContent = item.whyWatch;
+      els.modalCast.innerHTML = item.cast.length > 0
+        ? `<strong>Starring:</strong> ${escapeHtml(item.cast.join(", "))}`
+        : "";
+
+      els.modalTags.innerHTML = `
+        <span class="mood-tag">${escapeHtml(item.mood)}</span>
+        ${item.genres.map(g => `<span class="genre-tag">${escapeHtml(g)}</span>`).join("")}
+      `;
+
+      els.modalBackdrop.classList.add("is-open");
+      els.modalBackdrop.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      els.modalDialog.scrollTop = 0;
+
+      // Move focus to close button for keyboard navigation
+      requestAnimationFrame(() => els.modalCloseBtn.focus());
+    }
+
+    function closeModal() {
+      if (!state.activeModalItem) return;
+
+      // Stop and clear any playing YouTube iframe immediately
+      const iframe = els.trailerStage.querySelector("iframe");
+      if (iframe) {
+        iframe.src = "about:blank";
+      }
+      els.trailerStage.innerHTML = "";
+
+      els.modalBackdrop.classList.remove("is-open");
+      els.modalBackdrop.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+
+      state.activeModalItem = null;
+      state.modalIsSurprise = false;
+
+      if (state.previousFocusEl && typeof state.previousFocusEl.focus === "function") {
+        state.previousFocusEl.focus();
+      }
+      state.previousFocusEl = null;
+    }
+
+    function pickSurpriseTitle() {
+      const pool = getFilteredItems();
+      if (pool.length === 0) {
+        showToast("No titles match your active filters—try resetting filters first.");
+        return;
+      }
+
+      let candidates = pool;
+      if (pool.length > 1 && state.lastSurpriseId) {
+        candidates = pool.filter(item => item.id !== state.lastSurpriseId);
+      }
+
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      state.lastSurpriseId = pick.id;
+      openModal(pick, { isSurprise: true });
+    }
+
+    /* =========================================================================
+       WEEKLY JSON UPDATE DRAWER
+    ========================================================================= */
+    function setDrawerOpen(open) {
+      els.jsonDrawer.classList.toggle("is-open", open);
+      els.toggleJsonDrawer.setAttribute("aria-expanded", String(open));
+      if (open) {
+        els.drawerStatus.textContent = "";
+        els.drawerStatus.className = "drawer-status";
+        els.jsonDrawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function setDrawerStatus(message, type = "") {
+      els.drawerStatus.textContent = message;
+      els.drawerStatus.className = type ? `drawer-status is-${type}` : "drawer-status";
+    }
+
+    function applyCustomJson() {
+      const raw = els.jsonInput.value.trim();
+      if (!raw) {
+        setDrawerStatus("Please paste a JSON array of movies or web series first.", "error");
+        return;
+      }
+
+      let parsed;
+      try {
+        parsed = JSON.parse(raw);
+      } catch (err) {
+        setDrawerStatus(`Invalid JSON syntax: ${err.message}`, "error");
+        return;
+      }
+
+      if (!Array.isArray(parsed) || parsed.length === 0) {
+        setDrawerStatus("JSON must be a non-empty array of title objects (starting with [ and ending with ]).", "error");
+        return;
+      }
+
+      const normalized = parsed.map(normalizeCatalogEntry).filter(Boolean);
+      if (normalized.length === 0) {
+        setDrawerStatus("No valid entries found. Each object needs at least a \"title\" field.", "error");
+        return;
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.customCatalog, JSON.stringify(normalized));
+      } catch (_) {
+        setDrawerStatus("Loaded for this session, but browser storage could not persist it.", "error");
+      }
+
+      state.catalog = normalized;
+      state.isCustomCatalog = true;
+      resetAllFilters();
+      setDrawerStatus(`Loaded ${normalized.length} new weekend picks and saved to your browser.`, "success");
+      showToast(`Loaded ${normalized.length} new weekend picks!`);
+    }
+
+    function restoreDefaultCatalog() {
+      try {
+        localStorage.removeItem(STORAGE_KEYS.customCatalog);
+      } catch (_) {
+        // ignore
+      }
+      state.catalog = CATALOG.map(normalizeCatalogEntry).filter(Boolean);
+      state.isCustomCatalog = false;
+      els.jsonInput.value = "";
+      resetAllFilters();
+      setDrawerStatus("Restored the built-in 20-title default catalog.", "success");
+      showToast("Restored default catalog");
+    }
+
+    const FRIDAY_PROMPT_TEMPLATE = `Give me 16–20 weekend movie and web series picks evenly balanced across English & Hindi, Movies & Web Series, and Netflix, Amazon Prime, and IPTV / Other (Apple TV+, SonyLIV, Crave, Disney+, Zee5).
+
+Return ONLY a valid JSON array with this exact schema for each item:
+{
+  "id": "unique-slug-year",
+  "title": "Title Name",
+  "year": 2025,
+  "platform": "Netflix" | "Amazon Prime" | "IPTV / Other",
+  "subPlatform": "Apple TV+ / SonyLIV / Crave / Zee5 (optional, only for IPTV / Other)",
+  "language": "English" | "Hindi",
+  "format": "Movie" | "Web Series",
+  "durationOrEpisodes": "2h 10m" or "1 Season · 8 Episodes",
+  "mood": "Thriller / Suspense" | "Comedy / Feel-Good" | "Drama / Biopic" | "Action / Sci-Fi" | "Family Watch",
+  "genres": ["Genre 1", "Genre 2"],
+  "cast": ["Actor 1", "Actor 2", "Actor 3"],
+  "keywords": ["tag1", "tag2"],
+  "intro": "2-3 crisp, spoiler-free sentences about the premise.",
+  "whyWatch": "1-2 sentences on why it's great for this weekend.",
+  "youtubeEmbedId": "11-char YouTube ID or empty string",
+  "trailerSearchQuery": "Title Year official trailer"
+}`;
+
+    /* =========================================================================
+       EVENT LISTENERS
+    ========================================================================= */
+    function bindEvents() {
+      // Live Search
+      els.searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        els.searchWrap.classList.toggle("has-value", state.search.length > 0);
+        renderAll();
+      });
+
+      els.searchClear.addEventListener("click", () => {
+        state.search = "";
+        els.searchInput.value = "";
+        els.searchWrap.classList.remove("has-value");
+        renderAll();
+        els.searchInput.focus();
+      });
+
+      // Press "/" to quickly focus search
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && !state.activeModalItem) {
+          const tag = document.activeElement?.tagName;
+          if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+            e.preventDefault();
+            els.searchInput.focus();
+          }
+        }
+      });
+
+      // Header Watchlist Toggle
+      els.watchlistToggle.addEventListener("click", () => {
+        state.watchlistOnly = !state.watchlistOnly;
+        renderAll();
+      });
+
+      // Surprise Me Picker
+      els.surpriseBtn.addEventListener("click", pickSurpriseTitle);
+
+      // Mobile Filter Bar Toggle
+      els.mobileFilterToggle.addEventListener("click", () => {
+        const expanded = els.filterSection.classList.toggle("mobile-expanded");
+        els.mobileFilterToggle.setAttribute("aria-expanded", String(expanded));
+      });
+
+      // Platform Filter (Multi-select)
+      els.platformPills.addEventListener("click", (e) => {
+        const pill = e.target.closest(".pill");
+        if (!pill) return;
+        const val = pill.dataset.platform;
+        if (val === "All") {
+          state.platforms.clear();
+        } else if (state.platforms.has(val)) {
+          state.platforms.delete(val);
+        } else {
+          state.platforms.add(val);
+        }
+        renderAll();
+      });
+
+      // Language Filter
+      els.languagePills.addEventListener("click", (e) => {
+        const pill = e.target.closest(".pill");
+        if (!pill) return;
+        state.language = pill.dataset.language;
+        renderAll();
+      });
+
+      // Format Filter
+      els.formatPills.addEventListener("click", (e) => {
+        const pill = e.target.closest(".pill");
+        if (!pill) return;
+        state.format = pill.dataset.format;
+        renderAll();
+      });
+
+      // Mood Filter
+      els.moodPills.addEventListener("click", (e) => {
+        const pill = e.target.closest(".pill");
+        if (!pill) return;
+        state.mood = pill.dataset.mood;
+        renderAll();
+      });
+
+      // Sort & Reset
+      els.sortSelect.addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        renderAll();
+      });
+
+      els.resetFiltersBtn.addEventListener("click", resetAllFilters);
+
+      // Card Grid Delegation
+      els.catalogGrid.addEventListener("click", (e) => {
+        const card = e.target.closest(".title-card");
+        if (!card) return;
+        const id = card.dataset.id;
+
+        const saveBtn = e.target.closest('[data-action="toggle-save"]');
+        if (saveBtn) {
+          e.stopPropagation();
+          toggleWatchlist(id);
+          return;
+        }
+
+        const item = state.catalog.find(entry => entry.id === id);
+        if (item) {
+          openModal(item, { isSurprise: false });
+        }
+      });
+
+      // Modal Controls
+      els.modalCloseBtn.addEventListener("click", closeModal);
+      els.modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === els.modalBackdrop) {
+          closeModal();
+        }
+      });
+
+      els.modalWatchlistBtn.addEventListener("click", () => {
+        if (state.activeModalItem) {
+          toggleWatchlist(state.activeModalItem.id);
+        }
+      });
+
+      els.modalRerollBtn.addEventListener("click", pickSurpriseTitle);
+
+      // Modal Keyboard: Escape & Focus Trap
+      document.addEventListener("keydown", (e) => {
+        if (!state.activeModalItem) return;
+
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeModal();
+          return;
+        }
+
+        if (e.key === "Tab") {
+          const focusable = els.modalDialog.querySelectorAll(
+            'button:not([disabled]):not([style*="display:none"]), a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+          );
+          const visible = [...focusable].filter(el => el.offsetParent !== null);
+          if (visible.length === 0) return;
+
+          const first = visible[0];
+          const last = visible[visible.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      // JSON Update Drawer
+      els.toggleJsonDrawer.addEventListener("click", () => {
+        const isOpen = els.jsonDrawer.classList.contains("is-open");
+        setDrawerOpen(!isOpen);
+      });
+
+      els.closeDrawerBtn.addEventListener("click", () => setDrawerOpen(false));
+      els.applyJsonBtn.addEventListener("click", applyCustomJson);
+      els.restoreDefaultBtn.addEventListener("click", restoreDefaultCatalog);
+
+      els.loadCurrentJsonBtn.addEventListener("click", () => {
+        els.jsonInput.value = JSON.stringify(state.catalog, null, 2);
+        setDrawerStatus(`Loaded current catalog (${state.catalog.length} titles) into editor.`);
+      });
+
+      els.copyPromptBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(FRIDAY_PROMPT_TEMPLATE);
+          showToast("Copied Friday JSON prompt template!");
+          setDrawerStatus("Prompt copied — paste it into Claude on Friday to generate fresh JSON picks.", "success");
+        } catch (_) {
+          els.jsonInput.value = FRIDAY_PROMPT_TEMPLATE;
+          els.jsonInput.select();
+          setDrawerStatus("Clipboard unavailable — prompt placed in the box below so you can copy it.");
+        }
+      });
+    }
+
+    /* =========================================================================
+       LIVE WEEKLY FEED (catalog.json on GitHub Pages, offline fallback locally)
+    ========================================================================= */
+    async function loadLiveCatalogFeed() {
+      if (state.isCustomCatalog) return;
+      if (window.location.protocol === "file:") return;
+      try {
+        const res = await fetch(`./catalog.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const rawItems = Array.isArray(data) ? data : (Array.isArray(data?.items) ? data.items : []);
+        const normalized = rawItems.map(normalizeCatalogEntry).filter(Boolean);
+        if (normalized.length > 0) {
+          state.catalog = normalized;
+          const subtitleEl = document.querySelector(".brand-subtitle");
+          if (subtitleEl && data && typeof data === "object" && data.edition) {
+            subtitleEl.textContent = `${data.edition} · Movie & Series Curator`;
+          }
+          renderAll();
+        }
+      } catch (_) {
+        // Offline or catalog.json unavailable — built-in CATALOG fallback remains active
+      }
+    }
+
+    /* =========================================================================
+       INIT
+    ========================================================================= */
+    loadSavedState();
+    bindEvents();
+    renderAll();
+    loadLiveCatalogFeed();
+  </script>
+</body>
+</html>
