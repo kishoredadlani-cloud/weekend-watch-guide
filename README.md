@@ -11,6 +11,7 @@ A sleek, zero-dependency dark-mode cinema dashboard for picking **English, Hindi
 - **Watchlist Persistence:** Save weekend picks locally in your browser (`localStorage`).
 - **Surprise Me Picker:** Randomly picks a title matching your active filters and opens its trailer & details modal.
 - **Lazy-Loaded Trailer Modal:** Embeds privacy-enhanced YouTube trailers (`youtube-nocookie.com`) on open, stops playback cleanly on close, and provides an **Open Trailer on YouTube** fallback.
+- **Share with a Glimpse & Rich Link Previews:** Use the **Share** button in the header to copy or send a customizable weekend summary note (with standout highlights or your saved Watchlist) via clipboard, WhatsApp, or your device's native share sheet. Pasting the bare link in WhatsApp, iMessage, Slack, Discord, or X also displays a custom dark-mode preview card (`og-preview.png`) and overview automatically.
 - **Manual Friday JSON Override:** Open **Update Guide (JSON)** in the footer anytime to paste custom JSON picks or copy a Friday prompt template.
 
 ## Enabling Automatic Every-Friday Updates (2-Minute One-Time Setup)

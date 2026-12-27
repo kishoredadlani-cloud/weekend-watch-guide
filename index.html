@@ -3,8 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Weekend Watch Guide — Movie &amp; Web Series Curator</title>
-  <meta name="description" content="A dark-mode cinema dashboard for curating English, Hindi, and Tamil movies and web series across In Theaters, Netflix, Amazon Prime Video, and IPTV/Other streaming services." />
+  <title>Weekend Watch Guide — What to Watch This Weekend</title>
+  <meta name="description" content="Skip the endless scrolling — here's a handpicked guide to English, Hindi &amp; Tamil movies and web series across In Theaters, Netflix, Amazon Prime &amp; IPTV, complete with trailers, mood filters, and a Surprise Me picker." />
+  <meta name="theme-color" content="#0d0f14" />
+  <link rel="canonical" href="https://kishoredadlani-cloud.github.io/weekend-watch-guide/" />
+
+  <!-- Open Graph / Social Link Preview (WhatsApp, iMessage, Slack, Discord, Facebook) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Weekend Watch Guide" />
+  <meta property="og:url" content="https://kishoredadlani-cloud.github.io/weekend-watch-guide/" />
+  <meta property="og:title" content="Weekend Watch Guide — What to Watch This Weekend" />
+  <meta property="og:description" content="Skip the endless scrolling — here's a handpicked guide to English, Hindi &amp; Tamil movies and web series across In Theaters, Netflix, Amazon Prime &amp; IPTV, complete with trailers, mood filters, and a Surprise Me picker." />
+  <meta property="og:image" content="https://kishoredadlani-cloud.github.io/weekend-watch-guide/og-preview.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Weekend Watch Guide — Handpicked English, Hindi, and Tamil movies and web series across In Theaters, Netflix, Amazon Prime, and IPTV/Other." />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Weekend Watch Guide — What to Watch This Weekend" />
+  <meta name="twitter:description" content="Skip the endless scrolling — handpicked English, Hindi &amp; Tamil movies and web series across In Theaters, Netflix, Prime Video &amp; more, with trailers, mood filters &amp; a Surprise Me picker." />
+  <meta name="twitter:image" content="https://kishoredadlani-cloud.github.io/weekend-watch-guide/og-preview.png" />
+
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161a23'/%3E%3Cpath d='M9 10.5A2.5 2.5 0 0 1 11.5 8h9A2.5 2.5 0 0 1 23 10.5v11a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 9 21.5v-11Z' fill='none' stroke='%23e5a93c' stroke-width='2'/%3E%3Cpath d='m14 12.8 5.5 3.2-5.5 3.2v-6.4Z' fill='%23e5a93c'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1385,6 +1406,128 @@
     }
 
     /* ========================
+       Share Guide Modal
+    ======================== */
+    .share-dialog {
+      max-width: 580px;
+    }
+
+    .share-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      color: var(--accent-hover);
+      margin-bottom: 8px;
+    }
+
+    .share-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .share-presets .pill[disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .share-label-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 12px;
+      margin-bottom: 8px;
+    }
+
+    .share-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .share-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .share-textarea {
+      width: 100%;
+      min-height: 265px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-medium);
+      background: #0d1017;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      resize: vertical;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .share-textarea:focus {
+      outline: none;
+      border-color: var(--accent-soft-border);
+      box-shadow: 0 0 0 3px rgba(229, 169, 60, 0.14);
+    }
+
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(37, 211, 102, 0.32);
+      background: rgba(37, 211, 102, 0.12);
+      color: #86efac;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+    }
+
+    .btn-whatsapp:hover {
+      background: rgba(37, 211, 102, 0.2);
+      border-color: rgba(37, 211, 102, 0.5);
+    }
+
+    .btn-whatsapp:active {
+      transform: scale(0.98);
+    }
+
+    .share-footer-tip {
+      margin: 14px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ========================
        Toast Notification
     ======================== */
     .toast-region {
@@ -1561,6 +1704,22 @@
       </div>
 
       <div class="header-actions">
+        <button
+          type="button"
+          id="share-guide-btn"
+          class="btn"
+          title="Share this guide with a little note and weekend highlights"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span class="btn-label-hide-sm">Share</span>
+        </button>
+
         <button
           type="button"
           id="watchlist-toggle"
@@ -1867,6 +2026,89 @@
             <div class="card-tags" id="modal-tags" style="margin:0;"></div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Guide Modal -->
+  <div
+    class="modal-backdrop"
+    id="share-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="share-modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog share-dialog" id="share-modal-dialog">
+      <div class="modal-top">
+        <div>
+          <span class="share-eyebrow">Share Guide</span>
+          <h2 class="modal-title" id="share-modal-title">Send a Little Glimpse</h2>
+          <p class="modal-subtitle">Share a warm note with this weekend's highlights instead of just a plain link.</p>
+        </div>
+        <button type="button" class="modal-close" id="share-modal-close" aria-label="Close share dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="share-presets" id="share-presets" role="group" aria-label="Share note style">
+          <button type="button" class="pill" data-share-preset="glimpse" aria-pressed="true">Weekend Glimpse</button>
+          <button type="button" class="pill" data-share-preset="short" aria-pressed="false">Short &amp; Sweet</button>
+          <button type="button" class="pill" data-share-preset="watchlist" id="share-preset-watchlist" aria-pressed="false">My Watchlist</button>
+        </div>
+
+        <div class="share-label-row">
+          <label for="share-message-input" class="share-label">Note &amp; Link Preview</label>
+          <span class="share-hint">Feel free to edit before sharing</span>
+        </div>
+
+        <textarea
+          id="share-message-input"
+          class="share-textarea"
+          spellcheck="true"
+          aria-label="Share message note and link"
+        ></textarea>
+
+        <div class="share-actions">
+          <button type="button" id="share-copy-btn" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="share-copy-label">Copy Note &amp; Link</span>
+          </button>
+
+          <button type="button" id="share-native-btn" class="btn" style="display:none;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+              <polyline points="16 6 12 2 8 6"></polyline>
+              <line x1="12" y1="2" x2="12" y2="15"></line>
+            </svg>
+            <span>Share…</span>
+          </button>
+
+          <a
+            id="share-whatsapp-link"
+            class="btn-whatsapp"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+
+          <button type="button" id="share-reset-btn" class="btn-ghost">Reset Note</button>
+        </div>
+
+        <p class="share-footer-tip">
+          Tip: Even if you paste only the link in WhatsApp, iMessage, Slack, or Discord, it now shows a rich preview card with a quick overview automatically.
+        </p>
       </div>
     </div>
   </div>
@@ -2559,8 +2801,11 @@
       customCatalog: "wwg_custom_catalog_v1"
     };
 
+    const CANONICAL_SHARE_URL = "https://kishoredadlani-cloud.github.io/weekend-watch-guide/";
+
     const state = {
       catalog: [],
+      edition: "Weekend of Dec 18–20, 2026",
       isCustomCatalog: false,
       watchlist: new Set(),
       search: "",
@@ -2573,7 +2818,9 @@
       activeModalItem: null,
       modalIsSurprise: false,
       lastSurpriseId: null,
-      previousFocusEl: null
+      previousFocusEl: null,
+      shareModalOpen: false,
+      sharePreset: "glimpse"
     };
 
     /* =========================================================================
@@ -2583,6 +2830,7 @@
       searchWrap: document.getElementById("search-wrap"),
       searchInput: document.getElementById("search-input"),
       searchClear: document.getElementById("search-clear"),
+      shareGuideBtn: document.getElementById("share-guide-btn"),
       watchlistToggle: document.getElementById("watchlist-toggle"),
       watchlistCount: document.getElementById("watchlist-count"),
       surpriseBtn: document.getElementById("surprise-btn"),
@@ -2618,6 +2866,19 @@
       modalWhyWatch: document.getElementById("modal-why-watch"),
       modalCast: document.getElementById("modal-cast"),
       modalTags: document.getElementById("modal-tags"),
+
+      // Share Modal
+      shareModal: document.getElementById("share-modal"),
+      shareModalDialog: document.getElementById("share-modal-dialog"),
+      shareModalClose: document.getElementById("share-modal-close"),
+      sharePresets: document.getElementById("share-presets"),
+      sharePresetWatchlist: document.getElementById("share-preset-watchlist"),
+      shareMessageInput: document.getElementById("share-message-input"),
+      shareCopyBtn: document.getElementById("share-copy-btn"),
+      shareCopyLabel: document.getElementById("share-copy-label"),
+      shareNativeBtn: document.getElementById("share-native-btn"),
+      shareWhatsappLink: document.getElementById("share-whatsapp-link"),
+      shareResetBtn: document.getElementById("share-reset-btn"),
 
       // Weekly JSON Drawer
       toggleJsonDrawer: document.getElementById("toggle-json-drawer"),
@@ -3370,6 +3631,191 @@ Return ONLY a valid JSON array with this exact schema for each item:
 }`;
 
     /* =========================================================================
+       SHARE GUIDE MODAL & GLIMPSE NOTE BUILDER
+    ========================================================================= */
+    function getShareUrl() {
+      const proto = window.location.protocol;
+      const host = window.location.hostname;
+      if ((proto === "http:" || proto === "https:") && host && host !== "localhost" && host !== "127.0.0.1") {
+        return `${window.location.origin}${window.location.pathname}`;
+      }
+      return CANONICAL_SHARE_URL;
+    }
+
+    function pickShareHighlights(items) {
+      const chosen = [];
+      const seen = new Set();
+      const addFirst = (predicate) => {
+        const match = items.find((item) => !seen.has(item.id) && predicate(item));
+        if (match) {
+          seen.add(match.id);
+          chosen.push(match);
+        }
+      };
+
+      // Aim for a diverse glimpse across theaters, streaming, and languages
+      addFirst((item) => item.platform === "In Theaters" && item.language === "English");
+      addFirst((item) => item.platform !== "In Theaters" && item.language === "English");
+      addFirst((item) => item.language === "Hindi");
+      addFirst((item) => item.language === "Tamil");
+
+      // Fill up to 4 highlights if any bucket was empty (e.g. custom catalog)
+      for (const item of items) {
+        if (chosen.length >= 4) break;
+        if (!seen.has(item.id)) {
+          seen.add(item.id);
+          chosen.push(item);
+        }
+      }
+      return chosen;
+    }
+
+    function formatItemBullet(item) {
+      const where = item.subPlatform ? `${item.platform} · ${item.subPlatform}` : item.platform;
+      return `• ${item.title} (${where} · ${item.language})`;
+    }
+
+    function buildShareMessage(preset) {
+      const url = getShareUrl();
+      const total = state.catalog.length;
+      const editionPart = state.edition ? ` (${state.edition})` : "";
+
+      if (preset === "short") {
+        return [
+          `🍿 Need something to watch this weekend? Here's my curated Weekend Watch Guide — English, Hindi & Tamil movies and series across theaters, Netflix, Prime & more, with trailers and a "Surprise Me" picker:`,
+          ``,
+          url
+        ].join("\n");
+      }
+
+      if (preset === "watchlist") {
+        const saved = state.catalog.filter((item) => state.watchlist.has(item.id));
+        const bullets = saved.slice(0, 6).map(formatItemBullet);
+        const extra = saved.length > 6 ? `\n…and ${saved.length - 6} more saved.` : "";
+        return [
+          `🎬 My Weekend Watchlist Picks${editionPart}`,
+          ``,
+          `Here are the movies & shows I'm eyeing this weekend:`,
+          ...bullets,
+          ...(extra ? [extra] : []),
+          ``,
+          `Watch trailers & browse the full Weekend Watch Guide:`,
+          url
+        ].join("\n");
+      }
+
+      // Default: "glimpse"
+      const highlights = pickShareHighlights(state.catalog);
+      const highlightLines = highlights.map(formatItemBullet);
+      return [
+        `🎬 Weekend Watch Guide${editionPart}`,
+        ``,
+        `Skip the endless scrolling — here's a quick guide to ${total} handpicked English, Hindi & Tamil movies and web series across In Theaters, Netflix, Prime Video & more (with trailers & mood filters).`,
+        ...(highlightLines.length > 0 ? [``, `A few highlights inside:`, ...highlightLines] : []),
+        ``,
+        `Browse, filter by mood, or hit "Surprise Me":`,
+        url
+      ].join("\n");
+    }
+
+    function syncShareWhatsappLink() {
+      const text = els.shareMessageInput.value.trim();
+      els.shareWhatsappLink.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    }
+
+    function setSharePreset(preset) {
+      const validPreset = preset === "watchlist" && state.watchlist.size === 0 ? "glimpse" : preset;
+      state.sharePreset = validPreset;
+
+      els.sharePresets.querySelectorAll(".pill").forEach((pill) => {
+        const active = pill.dataset.sharePreset === validPreset;
+        pill.setAttribute("aria-pressed", String(active));
+      });
+
+      els.shareMessageInput.value = buildShareMessage(validPreset);
+      syncShareWhatsappLink();
+    }
+
+    function openShareModal() {
+      if (state.activeModalItem) {
+        closeModal();
+      }
+      state.previousFocusEl = document.activeElement;
+      state.shareModalOpen = true;
+
+      const savedCount = state.catalog.filter((item) => state.watchlist.has(item.id)).length;
+      els.sharePresetWatchlist.disabled = savedCount === 0;
+      els.sharePresetWatchlist.textContent = savedCount > 0 ? `My Watchlist (${savedCount})` : "My Watchlist";
+      els.sharePresetWatchlist.title = savedCount > 0
+        ? "Share your saved Watchlist picks with the guide link"
+        : "Save titles to your Watchlist to share them here";
+
+      els.shareNativeBtn.style.display = typeof navigator.share === "function" ? "inline-flex" : "none";
+
+      const defaultPreset = state.watchlistOnly && savedCount > 0 ? "watchlist" : "glimpse";
+      setSharePreset(defaultPreset);
+
+      els.shareModal.classList.add("is-open");
+      els.shareModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      els.shareCopyBtn.focus();
+    }
+
+    function closeShareModal() {
+      if (!state.shareModalOpen) return;
+      state.shareModalOpen = false;
+      els.shareModal.classList.remove("is-open");
+      els.shareModal.setAttribute("aria-hidden", "true");
+      if (!state.activeModalItem) {
+        document.body.classList.remove("modal-open");
+      }
+      if (state.previousFocusEl && typeof state.previousFocusEl.focus === "function") {
+        state.previousFocusEl.focus();
+      }
+    }
+
+    let copyResetTimer = null;
+    async function copyShareMessage() {
+      const text = els.shareMessageInput.value.trim();
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        els.shareCopyLabel.textContent = "Copied!";
+        clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(() => {
+          els.shareCopyLabel.textContent = "Copy Note & Link";
+        }, 1800);
+        showToast("Copied note & link — ready to paste!");
+      } catch (_) {
+        els.shareMessageInput.focus();
+        els.shareMessageInput.select();
+        showToast("Selected note — press Ctrl+C / Cmd+C to copy.");
+      }
+    }
+
+    async function triggerNativeShare() {
+      if (typeof navigator.share !== "function") return;
+      const fullText = els.shareMessageInput.value.trim();
+      const shareUrl = getShareUrl();
+      // Avoid duplicating the URL on OS share sheets that append `url` below `text`
+      const textWithoutTrailingUrl = fullText.endsWith(shareUrl)
+        ? fullText.slice(0, -shareUrl.length).trim()
+        : fullText;
+
+      try {
+        await navigator.share({
+          title: "Weekend Watch Guide — What to Watch This Weekend",
+          text: textWithoutTrailingUrl,
+          url: shareUrl
+        });
+      } catch (err) {
+        if (err && err.name !== "AbortError") {
+          await copyShareMessage();
+        }
+      }
+    }
+
+    /* =========================================================================
        EVENT LISTENERS
     ========================================================================= */
     function bindEvents() {
@@ -3390,13 +3836,36 @@ Return ONLY a valid JSON array with this exact schema for each item:
 
       // Press "/" to quickly focus search
       document.addEventListener("keydown", (e) => {
-        if (e.key === "/" && !state.activeModalItem) {
+        if (e.key === "/" && !state.activeModalItem && !state.shareModalOpen) {
           const tag = document.activeElement?.tagName;
           if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
             e.preventDefault();
             els.searchInput.focus();
           }
         }
+      });
+
+      // Share Guide Modal
+      els.shareGuideBtn.addEventListener("click", openShareModal);
+      els.shareModalClose.addEventListener("click", closeShareModal);
+      els.shareModal.addEventListener("click", (e) => {
+        if (e.target === els.shareModal) {
+          closeShareModal();
+        }
+      });
+
+      els.sharePresets.addEventListener("click", (e) => {
+        const pill = e.target.closest(".pill");
+        if (!pill || pill.disabled) return;
+        setSharePreset(pill.dataset.sharePreset);
+      });
+
+      els.shareMessageInput.addEventListener("input", syncShareWhatsappLink);
+      els.shareCopyBtn.addEventListener("click", copyShareMessage);
+      els.shareNativeBtn.addEventListener("click", triggerNativeShare);
+      els.shareResetBtn.addEventListener("click", () => {
+        setSharePreset(state.sharePreset);
+        showToast("Share note reset to default.");
       });
 
       // Header Watchlist Toggle
@@ -3496,18 +3965,25 @@ Return ONLY a valid JSON array with this exact schema for each item:
 
       els.modalRerollBtn.addEventListener("click", pickSurpriseTitle);
 
-      // Modal Keyboard: Escape & Focus Trap
+      // Modal Keyboard: Escape & Focus Trap (Detail Modal + Share Modal)
       document.addEventListener("keydown", (e) => {
-        if (!state.activeModalItem) return;
+        const activeDialog = state.shareModalOpen
+          ? els.shareModalDialog
+          : (state.activeModalItem ? els.modalDialog : null);
+        if (!activeDialog) return;
 
         if (e.key === "Escape") {
           e.preventDefault();
-          closeModal();
+          if (state.shareModalOpen) {
+            closeShareModal();
+          } else {
+            closeModal();
+          }
           return;
         }
 
         if (e.key === "Tab") {
-          const focusable = els.modalDialog.querySelectorAll(
+          const focusable = activeDialog.querySelectorAll(
             'button:not([disabled]):not([style*="display:none"]), a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
           );
           const visible = [...focusable].filter(el => el.offsetParent !== null);
@@ -3568,8 +4044,11 @@ Return ONLY a valid JSON array with this exact schema for each item:
         if (normalized.length > 0) {
           state.catalog = normalized;
           const subtitleEl = document.querySelector(".brand-subtitle");
-          if (subtitleEl && data && typeof data === "object" && data.edition) {
-            subtitleEl.textContent = `${data.edition} · Movie & Series Curator`;
+          if (data && typeof data === "object" && data.edition) {
+            state.edition = String(data.edition);
+            if (subtitleEl) {
+              subtitleEl.textContent = `${data.edition} · Movie & Series Curator`;
+            }
           }
           renderAll();
         }
